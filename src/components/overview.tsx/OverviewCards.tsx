@@ -1,4 +1,4 @@
-import { Show, For, Suspense, createSignal, createResource, createEffect, createMemo } from "solid-js";
+import { Show, For, Suspense, createSignal, createResource, createEffect, createMemo, onMount, onCleanup } from "solid-js";
 import { useSearchParams } from "@solidjs/router";
 import { read_set, list_model_by_ids, list_data_set_by_range } from "bbthings_grpc/resource";
 import { dateToString, rangeName } from "~/lib/utility";
@@ -90,6 +90,51 @@ export default function OverviewCards(props: OverviewCardsProps) {
     }
   }
 
+  // Get polling interval from configuration
+  const pollingInterval = config.polling_interval ?? 60000;
+  let timeoutId: ReturnType<typeof setTimeout>;
+  let isPolling = true;
+
+  async function runPolling() {
+    if (!isPolling || document.hidden) return;
+    try {
+      // Waiting for refetchData to complete before scheduling the next request
+      await refetchData();
+    } catch (error) {
+      console.error("Polling error:", error);
+    } finally {
+      // Schedule the next invocation only if the component still exists & the tab is active
+      if (isPolling && !document.hidden) {
+        timeoutId = setTimeout(runPolling, pollingInterval);
+      }
+    }
+  }
+
+  function handleVisibilityChange() {
+    // Stop the timer when tab activity is changed
+    clearTimeout(timeoutId);
+    if (!document.hidden) {
+      // When the tab becomes active again start new cycle.
+      runPolling();
+    }
+  }
+
+  onMount(() => {
+    // Register a visibilitychange event listener
+    document.addEventListener("visibilitychange", handleVisibilityChange);
+    // Start the first timer only if the tab is active when the component loads
+    if (!document.hidden) {
+      timeoutId = setTimeout(runPolling, pollingInterval);
+    }
+  });
+
+  onCleanup(() => {
+    // Stop the timer when the component is unmounted to prevent it from leaking in the background.
+    isPolling = false;
+    clearTimeout(timeoutId);
+    document.removeEventListener("visibilitychange", handleVisibilityChange);
+  });
+
   let selectRange!: HTMLSelectElement;
 
   function submitMode(e: { preventDefault: () => void; }) {
@@ -160,7 +205,7 @@ export default function OverviewCards(props: OverviewCardsProps) {
                   </div>
                 </div>
                 <div class="flex flex-row justify-center pt-5 pb-4 bg-white dark:bg-gray-900">
-                  <span class="text-2xl/8 font-semibold">{item.data === null ? "--" : item.precission ? item.data.toFixed(item.precission) : String(item.data)}&nbsp;</span>
+                  <span class="text-2xl/8 font-semibold">{item.data == null ? "--" : item.precission != null ? item.data.toFixed(item.precission) : String(item.data)}&nbsp;</span>
                   <span class="text-sm/8">&nbsp;{String(item.symbol)}</span>
                 </div>
                 <div class="flex flex-row justify-center py-2 border-t border-slate-200 dark:border-slate-700 bg-white dark:bg-gray-900">

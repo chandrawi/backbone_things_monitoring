@@ -1,5 +1,5 @@
 import { useSearchParams } from "@solidjs/router";
-import { createEffect, createMemo, createResource, createSignal, For, Show, Suspense } from "solid-js";
+import { createEffect, createMemo, createResource, createSignal, For, Show, Suspense, onMount, onCleanup } from "solid-js";
 import { list_data_set_by_range, list_model_by_ids, read_set } from "bbthings_grpc/resource";
 import { dashboardPath, dateToString, rangeName, exportToCsv } from "~/lib/utility";
 import { DataLogSchema, DatasetLogViewSchema } from "~/lib/definition";
@@ -121,7 +121,7 @@ export default function DataSetLogView(props: DatasetLogViewProps) {
       };
       for (const index in configs) {
         const i = parseInt(index);
-        if (indexes.includes(i)) {
+        if (indexes.includes(i) && Array.isArray(configs[i])) {
           const scale = configs[i].filter((conf) => conf.name == "scale").reduce((_, conf) => conf).value;
           const symbol = configs[i].filter((conf) => conf.name == "symbol").reduce((_, conf) => conf).value;
           const pre = config()?.float_precission;
@@ -146,7 +146,7 @@ export default function DataSetLogView(props: DatasetLogViewProps) {
           timestamp: dateToString(dataschema.timestamp)
         };
         for (const i in dataschema.data) {
-          if (indexes.includes(parseInt(i))) {
+          if (indexes.includes(parseInt(i)) && Array.isArray(configs[i])) {
             const scale = configs[i].filter((conf) => conf.name == "scale").reduce((_, conf) => conf).value;
             let value = dataschema.data[i];
             dataRow[String(scale)] = value;
@@ -167,7 +167,7 @@ export default function DataSetLogView(props: DatasetLogViewProps) {
       for (const index in configs) {
         const i = parseInt(index);
         const indexOfIndexes = indexes.findIndex((index) => index == i);
-        if (indexes.includes(i)) {
+        if (indexes.includes(i) && Array.isArray(configs[i])) {
           const scale = configs[i].filter((conf) => conf.name == "scale").reduce((_, conf) => conf).value;
           const symbol = configs[i].filter((conf) => conf.name == "symbol").reduce((_, conf) => conf).value;
           const cvr = config()?.chart_value_range;
@@ -200,6 +200,49 @@ export default function DataSetLogView(props: DatasetLogViewProps) {
       return dataCharts;
     }
   }
+
+  // Get polling interval from configuration
+  const pollingInterval = config()?.polling_interval ?? 60000;
+  let timeoutId: ReturnType<typeof setTimeout>;
+
+  async function runPolling() {
+    if (timeMode() !== "live" || document.hidden) return;
+    try {
+      // Waiting for refetchData to complete before scheduling the next request
+      await refetchData();
+    } catch (error) {
+      console.error("Polling error:", error);
+    } finally {
+      // Schedule the next invocation only if the component still exists & the tab is active
+      if (timeMode() === "live" && !document.hidden) {
+        timeoutId = setTimeout(runPolling, pollingInterval);
+      }
+    }
+  }
+
+  function handleVisibilityChange() {
+    // Stop the timer when tab activity is changed
+    clearTimeout(timeoutId);
+    if (!document.hidden) {
+      // When the tab becomes active again start new cycle.
+      runPolling();
+    }
+  }
+
+  onMount(() => {
+    // Register a visibilitychange event listener
+    document.addEventListener("visibilitychange", handleVisibilityChange);
+    // Start the first timer only if the tab is active when the component loads
+    if (!document.hidden) {
+      timeoutId = setTimeout(runPolling, pollingInterval);
+    }
+  });
+
+  onCleanup(() => {
+    // Stop the timer when the component is unmounted to prevent it from leaking in the background.
+    clearTimeout(timeoutId);
+    document.removeEventListener("visibilitychange", handleVisibilityChange);
+  });
 
   let selectTimeMode! : HTMLSelectElement;
   let selectRange! : HTMLSelectElement;

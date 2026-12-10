@@ -6,6 +6,7 @@
   "config": {
     "live_ranges": [1800000, 3600000, 14400000, 43200000, 86400000, 604800000, 2592000000],
     "live_range": 3600000,
-    "float_precission": [4, 2, 3, 2, 2]
+    "float_precission": [4, 0, 1, 0, 0],
+    "polling_interval": 60000
   }
 }

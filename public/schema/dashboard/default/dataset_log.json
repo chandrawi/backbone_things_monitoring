@@ -16,8 +16,8 @@
         "live_range": 3600000,
         "view_mode": "table",
         "time_mode": "live",
-        "float_precission": [4, 2, 3, 2, 2],
-        "chart_value_range": [[0.001],[5],[1],[5],[5]],
+        "float_precission": [4, 0, 1, 0, 0],
+        "chart_value_range": [[0.01],[5],[1],[5],[5]],
         "max_lost": 900000
       }
     }

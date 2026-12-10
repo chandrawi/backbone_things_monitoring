@@ -54,7 +54,8 @@ export type OverviewCardsSchema = BasicSchema & {
   config: {
     live_range: number;
     live_ranges: number[];
-    float_precission: number[];
+    float_precission?: number[];
+    polling_interval?: number;
   };
 };
 
@@ -66,7 +67,8 @@ export type OverviewCardGroupSchema = BasicSchema & {
   config: {
     live_range: number;
     live_ranges: number[];
-    float_precission: number[];
+    float_precission?: number[];
+    polling_interval?: number;
   };
 };
 
@@ -103,6 +105,7 @@ export type DataLogViewSchema = BasicSchema & {
     view_mode: "table" | "graph";
     time_mode: "live" | "history";
     float_precission?: number[];
+    polling_interval?: number;
     chart_value_range?: number[][];
   };
 };
@@ -118,6 +121,7 @@ export type DatasetLogViewSchema = BasicSchema & {
     view_mode: "table" | "graph";
     time_mode: "live" | "history";
     float_precission?: number[];
+    polling_interval?: number;
     chart_value_range?: number[][];
   };
 };
