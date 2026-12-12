@@ -1,6 +1,8 @@
-import { useSearchParams } from "@solidjs/router";
 import { createEffect, createMemo, createResource, createSignal, For, Show, Suspense, onMount, onCleanup } from "solid-js";
+import { useSearchParams } from "@solidjs/router";
+import { RpcError, StatusCode } from 'grpc-web';
 import { list_data_by_range, read_model } from "bbthings_grpc/resource";
+import { session, setSession } from "~/lib/store";
 import { dashboardPath, dateToString, rangeName, exportToCsv } from "~/lib/utility";
 import { DataLogSchema, DataLogViewSchema } from "~/lib/definition";
 import { useBbthings } from "~/context/BbthingsContext";
@@ -98,7 +100,11 @@ export default function DataLogView(props: DataLogViewProps) {
         });
       }
     } catch (error) {
-      console.error(error);
+      const rpcErr = error as RpcError;
+      console.error(rpcErr);
+      if (rpcErr.code === StatusCode.UNAUTHENTICATED) {
+        setSession({ user: session().user, valid: false })
+      }
     }
     return [];
   });
@@ -362,8 +368,12 @@ export default function DataLogView(props: DataLogViewProps) {
         </div>
       </div>
 
-      <Show when={model_config()} fallback={
-        <RefreshData action={() => { refetchData(); refetchConfig(); }} message="Data definition not found" />
+      <Show when={dataTable() && itemCharts()} fallback={
+        <Show when={model_config()} fallback={
+          <RefreshData action={() => { refetchData(); }} message="Requested data is currently not available" />
+        }>
+          <RefreshData action={() => { refetchData(); refetchConfig(); }} message="Data definition not found" />
+        </Show>
       }>
 
         <Show when={viewMode() == "graph"}>

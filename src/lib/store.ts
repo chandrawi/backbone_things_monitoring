@@ -72,17 +72,20 @@ export const [darkTheme, setDarkTheme] = createRoot(() => {
   return [darkTheme, setDarkTheme];
 });
 
-export const [userId, setUserId] = createRoot(() => {
+export const [session, setSession] = createRoot(() => {
   const cookieUser = readCookie("user_id");
-  const [userId, setUserId] = createSignal(cookieUser);
+  const [session, setSession] = createSignal({
+    user: cookieUser,
+    valid: cookieUser != null
+  });
   createEffect(() => {
-    if (userId() != null) {
-      createCookie("user_id", userId()!, EXPIRE);
+    if (session().user != null) {
+      createCookie("user_id", session().user, EXPIRE);
     } else {
       deleteCookie("user_id");
     }
   });
-  return [userId, setUserId]
+  return [session, setSession];
 });
 
 export const bbthingsCookie = {

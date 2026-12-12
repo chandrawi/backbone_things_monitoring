@@ -1,6 +1,8 @@
 import { Show, For, Suspense, createSignal, createResource, createEffect, createMemo, onMount, onCleanup } from "solid-js";
 import { useSearchParams } from "@solidjs/router";
+import { RpcError, StatusCode } from 'grpc-web';
 import { read_set, list_model_by_ids, list_data_set_by_range } from "bbthings_grpc/resource";
+import { session, setSession } from "~/lib/store";
 import { dateToString, rangeName } from "~/lib/utility";
 import { OverviewCardGroupSchema } from "~/lib/definition";
 import { useBbthings } from "~/context/BbthingsContext";
@@ -67,7 +69,11 @@ export default function OverviewCardGroup(props: OverviewCardGroupProps) {
       const results = await Promise.all(promises);
       return results.filter(data => data !== null);
     } catch (error) {
-      console.error(error);
+      const rpcErr = error as RpcError;
+      console.error(rpcErr);
+      if (rpcErr.code === StatusCode.UNAUTHENTICATED) {
+        setSession({ user: session().user, valid: false })
+      }
     }
     return [];
   });
@@ -207,7 +213,11 @@ export default function OverviewCardGroup(props: OverviewCardGroupProps) {
       </div>
 
       <Show when={datasetLast()} fallback={
-        <RefreshData action={() => { refetchData(); refetchConfig(); }} message="Dataset definition not found" />
+        <Show when={model_config()} fallback={
+          <RefreshData action={() => { refetchData(); }} message="Requested dataset is currently not available" />
+        }>
+          <RefreshData action={() => { refetchData(); refetchConfig(); }} message="Dataset definition not found" />
+        </Show>
       }>
 
         <For each={datasetLast()}>

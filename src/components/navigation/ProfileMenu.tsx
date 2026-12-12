@@ -1,6 +1,6 @@
 import { Show, Suspense, createResource, createMemo } from "solid-js";
 import { read_user } from "bbthings_grpc/auth";
-import { userId } from "~/lib/store";
+import { session } from "~/lib/store";
 import { useBbthings } from "~/context/BbthingsContext";
 
 export default function ProfileMenu() {
@@ -9,7 +9,7 @@ export default function ProfileMenu() {
   // get user data using stored user_id
   const input = createMemo(() => {
     return {
-      user_id: userId(),
+      user_id: session().user,
       server: authServer()
     };
   });
@@ -25,7 +25,7 @@ export default function ProfileMenu() {
   });
 
   return (
-    <Show when={userId()} fallback={
+    <Show when={session().user} fallback={
       <>
       <div class="hidden lg:block h-full xl:pl-2.5 xl:border-l border-slate-200 dark:border-slate-700">
         <div class="hidden xl:flex flex-row h-full items-center">

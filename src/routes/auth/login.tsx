@@ -1,13 +1,13 @@
 import { createSignal } from "solid-js";
 import { useNavigate } from "@solidjs/router";
 import { user_login } from "bbthings_grpc/auth";
-import { setUserId } from "~/lib/store";
+import { setSession } from "~/lib/store";
 import { useBbthings } from "~/context/BbthingsContext";
 
 export default function Login() {
   const navigate = useNavigate();
 
-  const { authServer, setAuthToken, setResourceToken } = useBbthings();
+  const { authServer, setAuthToken, setResourceToken, unsetResourceToken } = useBbthings();
 
   const [errorMessage, setErrorMessage] = createSignal("");
   let inputUsername!: HTMLInputElement;
@@ -30,7 +30,11 @@ export default function Login() {
       password: inputPassword.value
     }).then((login) => {
       setAuthToken(login.auth_token);
-      setUserId(String(login.user_id));
+      setSession({
+        user: String(login.user_id),
+        valid: true
+      });
+      unsetResourceToken();
       for (const access of login.access_tokens) {
         setResourceToken(String(access.api_id), access.access_token, access.refresh_token);
       }

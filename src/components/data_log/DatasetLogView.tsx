@@ -1,6 +1,8 @@
-import { useSearchParams } from "@solidjs/router";
 import { createEffect, createMemo, createResource, createSignal, For, Show, Suspense, onMount, onCleanup } from "solid-js";
+import { useSearchParams } from "@solidjs/router";
+import { RpcError, StatusCode } from 'grpc-web';
 import { list_data_set_by_range, list_model_by_ids, read_set } from "bbthings_grpc/resource";
+import { session, setSession } from "~/lib/store";
 import { dashboardPath, dateToString, rangeName, exportToCsv } from "~/lib/utility";
 import { DataLogSchema, DatasetLogViewSchema } from "~/lib/definition";
 import { useBbthings } from "~/context/BbthingsContext";
@@ -106,7 +108,11 @@ export default function DataSetLogView(props: DatasetLogViewProps) {
         });
       }
     } catch (error) {
-      console.error(error);
+      const rpcErr = error as RpcError;
+      console.error(rpcErr);
+      if (rpcErr.code === StatusCode.UNAUTHENTICATED) {
+        setSession({ user: session().user, valid: false })
+      }
     }
     return [];
   });
@@ -371,8 +377,12 @@ export default function DataSetLogView(props: DatasetLogViewProps) {
         </div>
       </div>
 
-      <Show when={model_config()} fallback={
-        <RefreshData action={() => { refetchData(); refetchConfig(); }} message="Dataset definition not found" />
+      <Show when={dataTable() && itemCharts()} fallback={
+        <Show when={model_config()} fallback={
+          <RefreshData action={() => { refetchData(); }} message="Requested dataset is currently not available" />
+        }>
+          <RefreshData action={() => { refetchData(); refetchConfig(); }} message="Dataset definition not found" />
+        </Show>
       }>
 
         <Show when={viewMode() == "graph"}>
