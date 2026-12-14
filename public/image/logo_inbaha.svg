@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1800 600" width="600" height="200" role="img" aria-label="INBAHA">
+  <title>INBAHA</title>
+  <defs>
+    <linearGradient id="bar1" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#4AABD6"/><stop offset="1" stop-color="#27588A"/>
+    </linearGradient>
+    <linearGradient id="bar2" gradientUnits="userSpaceOnUse" x1="0" y1="25" x2="0" y2="258">
+      <stop offset="0" stop-color="#4AABD6"/><stop offset="1" stop-color="#29578A"/>
+    </linearGradient>
+    <linearGradient id="swTop" gradientUnits="userSpaceOnUse" x1="22" y1="345" x2="421" y2="121">
+      <stop offset="0" stop-color="#A98560"/><stop offset=".25" stop-color="#D9823A"/>
+      <stop offset=".7" stop-color="#D9833B"/><stop offset="1" stop-color="#A9906F"/>
+    </linearGradient>
+    <linearGradient id="swBot" gradientUnits="userSpaceOnUse" x1="541" y1="564" x2="1165" y2="167">
+      <stop offset="0" stop-color="#B8976F"/><stop offset=".25" stop-color="#DC7F30"/>
+      <stop offset=".75" stop-color="#DC8032"/><stop offset="1" stop-color="#AD906C"/>
+    </linearGradient>
+  </defs>
+  <g fill="#162346">
+    <path d="M148 219Q180 198 218 182V534H148Z"/>
+    <path d="M272 258H331L460 413V258H529V534H470L341 374V534H272Z"/>
+    <path d="M583 257H741C794 257 827 289 827 332C827 360 813 379 790 390C821 400 841 427 841 460C810 477 763 501 717 515C692 523 675 529 660 534H583ZM653 309V368H716C741 368 756 356 756 338C756 320 741 309 716 309ZM653 418V485H725C754 485 770 472 770 451C770 431 754 418 725 418Z"/>
+    <path d="M970 257H1042L1055 290C1014 331 958 379 900 421Z"/>
+    <path d="M1079 345L1162 534H1089L1064 477H940L923 534H852L859 511C912 488 955 462 995 427H1043L1031 394C1048 379 1064 362 1079 345Z"/>
+    <path d="M1184 257H1253V365H1371V257H1441V534H1371V422H1253V534H1184Z"/>
+    <path d="M1580 257H1659L1776 534H1704L1682 477H1557L1535 534H1463ZM1619 328L1580 427H1659Z"/>
+  </g>
+  <path fill="#29527F" d="M279 193H348V243L341 234H279Z"/>
+  <path fill="url(#bar1)" d="M372 143H439V354L372 273Z"/>
+  <path fill="url(#bar2)" d="M462 25H527V258H462Z"/>
+  <path fill="url(#swTop)" d="M22 346C36 288 85 229 145 187C222 133 330 105 421 121C340 116 264 136 196 173C114 218 52 281 22 346Z"/>
+  <path fill="url(#swBot)" d="M541 564C672 558 800 509 900 439C1020 355 1107 264 1166 166C1126 263 1045 364 935 444C820 529 678 573 541 564Z"/>
+</svg>

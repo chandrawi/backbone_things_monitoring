@@ -1,5 +1,5 @@
 {
-  "name": "inbaha-monitoring-app",
+  "name": "bbthings-monitoring-app",
   "type": "module",
   "scripts": {
     "dev": "vinxi dev",

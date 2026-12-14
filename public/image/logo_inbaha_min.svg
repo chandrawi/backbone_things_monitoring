@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-12.5 0.5 600 600" width="200" height="200" role="img" aria-label="INBAHA">
+  <title>INBAHA</title>
+  <defs>
+    <linearGradient id="bar1" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#4AABD6"/><stop offset="1" stop-color="#27588A"/>
+    </linearGradient>
+    <linearGradient id="bar2" gradientUnits="userSpaceOnUse" x1="0" y1="25" x2="0" y2="258">
+      <stop offset="0" stop-color="#4AABD6"/><stop offset="1" stop-color="#29578A"/>
+    </linearGradient>
+    <linearGradient id="swTop" gradientUnits="userSpaceOnUse" x1="22" y1="345" x2="421" y2="121">
+      <stop offset="0" stop-color="#A98560"/><stop offset=".25" stop-color="#D9823A"/>
+      <stop offset=".7" stop-color="#D9833B"/><stop offset="1" stop-color="#A9906F"/>
+    </linearGradient>
+  </defs>
+  <g fill="#162346">
+    <path d="M148 219Q180 198 218 182V534H148Z"/>
+    <path d="M272 258H331L460 413V258H529V534H470L341 374V534H272Z"/>
+  </g>
+  <path fill="#29527F" d="M279 193H348V243L341 234H279Z"/>
+  <path fill="url(#bar1)" d="M372 143H439V354L372 273Z"/>
+  <path fill="url(#bar2)" d="M462 25H527V258H462Z"/>
+  <path fill="url(#swTop)" d="M22 346C36 288 85 229 145 187C222 133 330 105 421 121C340 116 264 136 196 173C114 218 52 281 22 346Z"/>
+</svg>

@@ -1,4 +1,4 @@
-# Inbaha Monitoring App
+# Backbone Things Monitoring App
 
 ```bash
 # start development server for debugging

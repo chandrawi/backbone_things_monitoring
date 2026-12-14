@@ -17,8 +17,8 @@ export default function NavbarDashboard() {
           </label>
         </button>
         <div class="h-full flex flex-row items-center">
-          <img src="/image/logo_inbaha_min.png" alt="" class="h-8 w-8 ml-1 inline md:hidden" />
-          <img src="/image/logo_inbaha.png" alt="" class="h-10 ml-1 hidden md:inline" />
+          <img src="/image/logo_gundala_min.svg" alt="" class="h-8 w-8 ml-1 inline md:hidden" />
+          <img src="/image/logo_gundala.svg" alt="" class="h-10 ml-1 hidden md:inline" />
         </div>
       </div>
       <div class="grow h-full flex flex-row justify-between">

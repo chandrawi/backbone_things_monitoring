@@ -12,6 +12,7 @@ export default function App() {
         root={props => (
           <MetaProvider>
             <Title>SolidStart</Title>
+            <Link rel="icon" type="image/svg+xml" href="/icon/favicon.svg" />
             <Link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@200;400;500;600;700;900&amp;display=swap" />
             <Link rel="stylesheet" href="/fonts/bbthings_icon.css" />
             <Suspense>{props.children}</Suspense>
