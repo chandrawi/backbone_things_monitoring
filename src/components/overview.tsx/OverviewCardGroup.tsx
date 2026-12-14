@@ -2,7 +2,7 @@ import { Show, For, Suspense, createSignal, createResource, createEffect, create
 import { useSearchParams } from "@solidjs/router";
 import { RpcError, StatusCode } from 'grpc-web';
 import { read_set, list_model_by_ids, list_data_set_by_range } from "bbthings_grpc/resource";
-import { session, setSession } from "~/lib/store";
+import { session, setSession, resourceServer } from "~/lib/store";
 import { dateToString, rangeName } from "~/lib/utility";
 import { OverviewCardGroupSchema } from "~/lib/definition";
 import { useBbthings } from "~/context/BbthingsContext";
@@ -14,14 +14,15 @@ interface OverviewCardGroupProps {
 };
 
 export default function OverviewCardGroup(props: OverviewCardGroupProps) {
-  const { resourceServer } = useBbthings();
+  const { resourceSchema } = useBbthings();
   const config = props.overview.config;
 
   // construct resource input object using overview schema and bbthings context
   const input = createMemo(() => {
+    const rs = resourceSchema();
     return {
       overview: props.overview,
-      server: resourceServer()
+      server: resourceServer(rs ? rs.api_id : "")
     };
   });
 

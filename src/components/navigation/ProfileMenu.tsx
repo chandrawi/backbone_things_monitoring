@@ -1,10 +1,8 @@
 import { Show, Suspense, createResource, createMemo } from "solid-js";
 import { read_user } from "bbthings_grpc/auth";
-import { session } from "~/lib/store";
-import { useBbthings } from "~/context/BbthingsContext";
+import { session, authServer } from "~/lib/store";
 
 export default function ProfileMenu() {
-  const { authServer } = useBbthings();
 
   // get user data using stored user_id
   const input = createMemo(() => {
@@ -15,7 +13,7 @@ export default function ProfileMenu() {
   });
   const [userData] = createResource(input, async (input) => {
     try {
-      if (input.user_id && input.server.address) {
+      if (input.user_id && input.server.address && input.server.auth_token) {
         return await read_user(input.server, { id: input.user_id });
       }
     } catch (error) {

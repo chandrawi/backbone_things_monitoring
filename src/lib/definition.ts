@@ -18,12 +18,6 @@ export type ResourceServer = {
   refresh_token: string;
 };
 
-export type TokenMap = {
-  api_id: string;
-  access_token: string;
-  refresh_token: string;
-};
-
 export type DashboardPath = {
   name: string;
   menu: string;

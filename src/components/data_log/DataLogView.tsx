@@ -2,7 +2,7 @@ import { createEffect, createMemo, createResource, createSignal, For, Show, Susp
 import { useSearchParams } from "@solidjs/router";
 import { RpcError, StatusCode } from 'grpc-web';
 import { list_data_by_range, read_model } from "bbthings_grpc/resource";
-import { session, setSession } from "~/lib/store";
+import { session, setSession, resourceServer } from "~/lib/store";
 import { dashboardPath, dateToString, rangeName, exportToCsv } from "~/lib/utility";
 import { DataLogSchema, DataLogViewSchema } from "~/lib/definition";
 import { useBbthings } from "~/context/BbthingsContext";
@@ -16,7 +16,7 @@ interface DataLogViewProps {
 };
 
 export default function DataLogView(props: DataLogViewProps) {
-  const { resourceServer } = useBbthings();
+  const { resourceSchema } = useBbthings();
 
   // take a data_log child schema matched with submenu path or first child for single mode
   const data_log = createMemo(() => {
@@ -34,6 +34,7 @@ export default function DataLogView(props: DataLogViewProps) {
   const input = createMemo(() => {
     const dp = dashboardPath();
     const dl = data_log();
+    const rs = resourceSchema();
     if (dl) {
       if (!dp.item && dl?.devices.length) {
         dp.item = dl.devices[0].name;
@@ -41,7 +42,7 @@ export default function DataLogView(props: DataLogViewProps) {
       return {
         data_log: dl,
         path: dp,
-        server: resourceServer()
+        server: resourceServer(rs ? rs.api_id : "")
       };
     }
   });

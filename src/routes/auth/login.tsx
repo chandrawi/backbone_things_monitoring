@@ -1,57 +1,57 @@
 import { createSignal } from "solid-js";
 import { useNavigate } from "@solidjs/router";
+import { RpcError, StatusCode } from 'grpc-web';
 import { user_login } from "bbthings_grpc/auth";
-import { setSession } from "~/lib/store";
-import { useBbthings } from "~/context/BbthingsContext";
+import { setSession, authServer, setAuthToken, setResourceToken } from "~/lib/store";
 
 export default function Login() {
   const navigate = useNavigate();
-
-  const { authServer, setAuthToken, setResourceToken, unsetResourceToken } = useBbthings();
 
   const [errorMessage, setErrorMessage] = createSignal("");
   let inputUsername!: HTMLInputElement;
   let inputPassword!: HTMLInputElement;
 
-  function submitLogin(e: { preventDefault: () => void; }) {
+  async function submitLogin(e: { preventDefault: () => void; }) {
     e.preventDefault();
     // avoid login if input username or password empty
     if (inputUsername.value == '') {
-      setErrorMessage("Username/Email empty");
+      setErrorMessage("Username/Email is empty");
       return;
     }
     if (inputPassword.value == '') {
-      setErrorMessage("Password empty");
+      setErrorMessage("Password is empty");
       return;
     }
-    // login using input username and password then save tokens and user id response
-    user_login(authServer(), {
-      username: inputUsername.value,
-      password: inputPassword.value
-    }).then((login) => {
+    // login using input username and password then store tokens and user id response
+    try {
+      const login = await user_login(authServer(), {
+        username: inputUsername.value,
+        password: inputPassword.value
+      });
       setAuthToken(login.auth_token);
       setSession({
         user: String(login.user_id),
         valid: true
       });
-      unsetResourceToken();
       for (const access of login.access_tokens) {
         setResourceToken(String(access.api_id), access.access_token, access.refresh_token);
       }
       navigate("/dashboard", {replace:true});
-    }).catch((error) => {
-      switch(error.message) {
-        case "password does not match":
-          setErrorMessage("Username and password not matched");
+    }
+    catch (error) {
+      const rpcErr = error as RpcError;
+      switch(rpcErr.code) {
+        case StatusCode.INVALID_ARGUMENT:
+          setErrorMessage("Username and password don't match");
           break;
-        case "requested username not found":
+        case StatusCode.NOT_FOUND:
           setErrorMessage("Username is not registered");
           break;
         default:
           setErrorMessage("Server error");
       }
       console.error(error);
-    });
+    }
   }
 
   return(

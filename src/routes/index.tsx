@@ -1,9 +1,18 @@
 import { Title } from "@solidjs/meta";
 import { RouteSectionProps } from "@solidjs/router";
+import { createEffect } from "solid-js";
+import { darkTheme, setAuthAdress } from "~/lib/store";
+import { useBbthings } from "~/context/BbthingsContext";
 import NavbarIndex from "~/components/navigation/NavbarIndex";
-import { darkTheme } from "~/lib/store";
 
-export default function Home(props: RouteSectionProps) {
+export default function Index(props: RouteSectionProps) {
+  // Update stored auth address
+  const { authSchema } = useBbthings();
+  createEffect(() => {
+    const as = authSchema();
+    setAuthAdress(as ? as.address : "");
+  });
+
   return (
     <>
       <Title>Home</Title>
