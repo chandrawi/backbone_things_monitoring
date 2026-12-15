@@ -1,3 +1,4 @@
+import { Title } from "@solidjs/meta";
 import { onMount, Match, Show, Switch } from "solid-js";
 import { DataLogSchema } from "~/lib/definition";
 import { dashboardPath, breadcrumbDataLog } from "~/lib/utility";
@@ -32,20 +33,23 @@ export default function DataLogItem() {
   const breadcrumb = () => breadcrumbDataLog(schema() as DataLogSchema);
 
   return (
-    <Show when={schema()}>
-      <Show when={breadcrumb()}>
-        <Breadcrumb mode={mode()} dashboard={path.name} schema={breadcrumb()!} />
+    <>
+      <Title>Dashboard | Data Log</Title>
+      <Show when={schema()}>
+        <Show when={breadcrumb()}>
+          <Breadcrumb mode={mode()} dashboard={path.name} schema={breadcrumb()!} />
+        </Show>
+        <Show when={component()}>
+          <Switch>
+            <Match when={component() == "devices"}>
+              <DataLogView data_log={schema()! as DataLogSchema} />
+            </Match>
+            <Match when={component() == "sets"}>
+              <DataSetLogView data_log={schema()! as DataLogSchema} />
+            </Match>
+          </Switch>
+        </Show>
       </Show>
-      <Show when={component()}>
-        <Switch>
-          <Match when={component() == "devices"}>
-            <DataLogView data_log={schema()! as DataLogSchema} />
-          </Match>
-          <Match when={component() == "sets"}>
-            <DataSetLogView data_log={schema()! as DataLogSchema} />
-          </Match>
-        </Switch>
-      </Show>
-    </Show>
+    </>
   );
 }

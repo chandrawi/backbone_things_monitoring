@@ -57,20 +57,34 @@
 }, {
   "id": 8,
   "parent_id": 4,
+  "name": "sensor_d",
+  "text": "Sensor D",
+  "icon": "icon-list_square",
+  "link": "/data_log/sensor_d/sensor_d_1"
+}, {
+  "id": 9,
+  "parent_id": 4,
+  "name": "sensor_e",
+  "text": "Sensor E",
+  "icon": "icon-list_square",
+  "link": "/data_log/sensor_e/sensor_e_1"
+}, {
+  "id": 10,
+  "parent_id": 4,
   "name": "power_monitor",
   "text": "Power Monitor",
   "icon": "icon-list_square",
   "link": "/data_log/power_monitor/power_monitor"
 }, {
-  "id": 9,
-  "parent_id": 9,
+  "id": 11,
+  "parent_id": 11,
   "name": "dataset_log",
   "text": "Data Set",
   "icon": "icon-data_buffer",
   "link": ""
 }, {
-  "id": 10,
-  "parent_id": 10,
+  "id": 12,
+  "parent_id": 12,
   "name": "administrator",
   "text": "Administrator",
   "icon": "icon-administrator",

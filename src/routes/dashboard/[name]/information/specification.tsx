@@ -1,3 +1,4 @@
+import { Title } from "@solidjs/meta";
 import { onMount, Show } from "solid-js";
 import { InformationSchema, InformationSpecificationSchema } from "~/lib/definition";
 import { dashboardPath, breadcrumbInformation } from "~/lib/utility";
@@ -27,11 +28,14 @@ export default function Information() {
   const breadcrumb = () => breadcrumbInformation(schema() as InformationSchema);
 
   return(
-    <Show when={table()}>
-      <Show when={breadcrumb()}>
-        <Breadcrumb dashboard={path.name} schema={breadcrumb()!} />
+    <>
+      <Title>Dashboard | Specification</Title>
+      <Show when={table()}>
+        <Show when={breadcrumb()}>
+          <Breadcrumb dashboard={path.name} schema={breadcrumb()!} />
+        </Show>
+        <SpecificationTable table={table()!} />
       </Show>
-      <SpecificationTable table={table()!} />
-    </Show>
+    </>
   );
 }

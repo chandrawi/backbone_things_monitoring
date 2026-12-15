@@ -62,6 +62,44 @@
       }
     },
     {
+      "name": "sensor_d",
+      "text": "Sensor D",
+      "icon": "icon-list_square",
+      "model_id": "979b5263-9df6-4434-b870-e00b0855d7ed",
+      "model_index": [0],
+      "devices": [
+        { "id": "489c1eb3-edfe-41c0-8be0-f73bfe27bdf7", "name": "sensor_d_1" }
+      ],
+      "config": {
+        "live_ranges": [300000, 900000, 1800000, 3600000, 14400000, 43200000, 86400000],
+        "live_range": 3600000,
+        "view_mode": "table",
+        "time_mode": "live",
+        "float_precission": [0],
+        "chart_value_range": [[1]],
+        "max_lost": 900000
+      }
+    },
+    {
+      "name": "sensor_e",
+      "text": "Sensor E",
+      "icon": "icon-list_square",
+      "model_id": "bf95f00f-d59f-4fc6-8979-31a5500faecb",
+      "model_index": [0],
+      "devices": [
+        { "id": "5761bcbe-586a-48c4-8074-16b8d75bc238", "name": "sensor_e_1" }
+      ],
+      "config": {
+        "live_ranges": [300000, 900000, 1800000, 3600000, 14400000, 43200000, 86400000],
+        "live_range": 3600000,
+        "view_mode": "table",
+        "time_mode": "live",
+        "float_precission": [0],
+        "chart_value_range": [[1]],
+        "max_lost": 900000
+      }
+    },
+    {
       "name": "power_monitor",
       "text": "Power Monitor",
       "icon": "icon-list_square",
@@ -75,7 +113,7 @@
         "live_range": 3600000,
         "view_mode": "table",
         "time_mode": "live",
-        "float_precission": [3],
+        "float_precission": [0,2,3,2,3,2,3],
         "chart_value_range": [[0],[1],[0.1],[1],[0.1],[1],[0.1]],
         "max_lost": 900000
       }

@@ -1,11 +1,18 @@
+import { iconStyle } from "~/lib/utility";
+import { useDashboard } from "~/context/DashboardContext";
+
 export default function TitleMenuDashboard() {
+  // get meta data of the dashboard
+  const { meta } = useDashboard();
+
   return (
     <div class="dropdown h-full static sm:relative">
       <div class="w-full h-full flex flex-row justify-center md:justify-start overflow-hidden break-all">
         <button class="group h-full flex flex-row items-center justify-center md:justify-start hover:text-sky-800 dark:hover:text-sky-300 overflow-hidden break-all">
-          <span class="icon-dashboard text-[1.5rem] text-gray-500 group-hover:text-sky-950 dark:group-hover:text-sky-100"></span>
-          <h1 class="h-full leading-14 ml-1 mr-0.5 xs:ml-2 xs:mr-1 font-medium text-lg sm:hidden">Dashboard</h1>
-          <h1 class="h-full leading-14 ml-1 mr-0.5 xs:ml-2 xs:mr-1 font-medium text-lg hidden sm:inline">Dashboard Monitor</h1>
+          <span style={iconStyle(meta()?.icon)} class="size-6 bg-gray-500 group-hover:bg-sky-950 dark:group-hover:bg-sky-100 mask-contain mask-no-repeat mask-center">
+          </span>
+          <h1 class="h-full leading-14 ml-1 mr-0.5 xs:ml-2 xs:mr-1 font-medium text-lg sm:hidden">{meta()?.title_short}</h1>
+          <h1 class="h-full leading-14 ml-1 mr-0.5 xs:ml-2 xs:mr-1 font-medium text-lg hidden sm:inline">{meta()?.title}</h1>
           <span class="icon-arrow_fill_down text-[1rem] text-sky-700"></span>
         </button>
       </div>
@@ -17,11 +24,11 @@ export default function TitleMenuDashboard() {
           </a>
           <a class="w-full px-2 py-1.5 flex flex-row items-center border-t border-slate-200 hover:text-sky-800 dark:border-slate-700 dark:hover:text-sky-300">
             <span class="icon-grid_view text-[1rem]"></span>
-            <span class="ml-1.5">Category: </span>
+            <span class="ml-1.5">Category: {meta()?.category}</span>
           </a>
           <a class="w-full px-2 py-1.5 flex flex-row items-center border-t border-slate-200 hover:text-sky-800 dark:border-slate-700 dark:hover:text-sky-300">
             <span class="icon-globe text-[1rem]"></span>
-            <span class="ml-1.5">Region: </span>
+            <span class="ml-1.5">Region: {meta()?.region}</span>
           </a>
         </div>
       </div>

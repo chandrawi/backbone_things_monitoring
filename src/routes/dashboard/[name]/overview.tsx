@@ -1,3 +1,4 @@
+import { Title } from "@solidjs/meta";
 import { onMount, Match, Show, Switch } from "solid-js";
 import { OverviewSchema, OverviewCardsSchema, OverviewCardGroupSchema } from "~/lib/definition";
 import { dashboardPath } from "~/lib/utility";
@@ -20,16 +21,19 @@ export default function Overview() {
   };
 
   return (
-    <Show when={schema()}>
-      <div class="w-full h-0.5"></div>
-      <Switch>
-        <Match when={component() === "overview_cards"}>
-          <OverviewCards overview={(schema() as OverviewCardsSchema)} />
-        </Match>
-        <Match when={component() === "overview_card_group"}>
-          <OverviewCardGroup overview={(schema() as OverviewCardGroupSchema)} />
-        </Match>
-      </Switch>
-    </Show>
+    <>
+      <Title>Dashboard | Overview</Title>
+      <Show when={schema()}>
+        <div class="w-full h-0.5"></div>
+        <Switch>
+          <Match when={component() === "overview_cards"}>
+            <OverviewCards overview={(schema() as OverviewCardsSchema)} />
+          </Match>
+          <Match when={component() === "overview_card_group"}>
+            <OverviewCardGroup overview={(schema() as OverviewCardGroupSchema)} />
+          </Match>
+        </Switch>
+      </Show>
+    </>
   );
 }

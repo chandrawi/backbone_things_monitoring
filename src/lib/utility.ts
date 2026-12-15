@@ -13,6 +13,11 @@ export function dashboardPath(): DashboardPath {
   return { name: name, menu: menu, submenu: submenu, item: item };
 }
 
+export function iconStyle(iconPath?: string): string {
+  const path = "/icon" + (iconPath ? iconPath : "/dashboard/dashboard") + ".svg";
+  return "mask-image: url('" + path + "'); -webkit-mask-image: url('" + path + "');"
+}
+
 export function replaceHostname(url: string, hostname: string): string {
   try {
     const urlObj = new URL(url);

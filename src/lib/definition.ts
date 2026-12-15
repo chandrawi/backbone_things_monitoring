@@ -34,6 +34,14 @@ export type DashboardMenu = {
   link: string;
 };
 
+export type DashboardMeta = {
+  title: string;
+  title_short: string;
+  icon?: string;
+  category?: string;
+  region?: string;
+}
+
 export type BasicSchema = {
   name: string;
   text: string;
