@@ -33,6 +33,7 @@ export default function OverviewCardGroup(props: OverviewCardGroupProps) {
 
   // get models from data set definition based on set id in overview schema
   const [model_config, {refetch: refetchConfig}] = createResource(input, async (input) => {
+    if (!input.server.address) return [];
     try {
       const set = await read_set(input.server, { id: input.overview.sets[0].id });
       const model_ids = set.members.map(member => member.model_id);
@@ -53,6 +54,7 @@ export default function OverviewCardGroup(props: OverviewCardGroupProps) {
 
   // get a group of data set schema based on set id in overview schema and time later setting
   const [datasetGroup, {refetch: refetchData}] = createResource(input, async (input) => {
+    if (!input.server.address) return [];
     const tEnd = Date.now();
     const tBegin = tEnd - timeLater();
     try {
@@ -90,6 +92,7 @@ export default function OverviewCardGroup(props: OverviewCardGroupProps) {
         const datasets = datasetGroups[index];
         const dataset = datasets[datasets.length-1];
         const dataLast = [];
+        const icons = sets[index].icons;
         for (const i in configs) {
           const scale = configs[i].filter((conf) => conf.name == "scale").reduce((_: any, conf) => conf).value;
           const symbol = configs[i].filter((conf) => conf.name == "symbol").reduce((_: any, conf) => conf).value;
@@ -100,7 +103,8 @@ export default function OverviewCardGroup(props: OverviewCardGroupProps) {
             data: dataset ? Number(dataset.data[i]) : null,
             scale: scale,
             symbol: symbol,
-            precission: precission
+            precission: precission,
+            icon: Array.isArray(icons) ? icons[i] : undefined
           });
         }
         dataLastGroup.push({
@@ -233,7 +237,10 @@ export default function OverviewCardGroup(props: OverviewCardGroupProps) {
                 {(item) => (
                   <div class="flex-1 px-2 sm:px-3">
                     <div class="w-full text-center pt-1">
-                      <span class="align-middle text-sm font-semibold text-sky-900 dark:text-sky-200">{String(item.scale)}&nbsp;</span>
+                      <Show when={item.icon}>
+                        <span style={icon(item.icon)} class="icon size-6 mr-2 bg-slate-900 dark:bg-slate-200"></span>
+                      </Show>
+                      <span class="align-middle text-base font-semibold text-sky-900 dark:text-sky-200">{String(item.scale)}&nbsp;</span>
                     </div>
                     <div class="flex flex-row justify-center py-1">
                       <span class="text-2xl/8 font-semibold">{item.data == null ? "--" : item.precission != null ? item.data.toFixed(item.precission) : String(item.data)}&nbsp;</span>

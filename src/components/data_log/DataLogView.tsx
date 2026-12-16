@@ -69,6 +69,7 @@ export default function DataLogView(props: DataLogViewProps) {
 
   // get model definition based on model id in data_log schema
   const [model_config, {refetch: refetchConfig}] = createResource(input, async (input) => {
+    if (!input.server.address) return;
     try {
       const model = await read_model(input.server, { id: input.data_log.model_id });
       return model.configs;
@@ -79,6 +80,7 @@ export default function DataLogView(props: DataLogViewProps) {
 
   // get data schema based on device id in data_log schema and time mode setting
   const [data, {refetch: refetchData} ] = createResource(input, async (input) => {
+    if (!input.server.address) return [];
     const device_id = input.data_log.devices.find((item) => item.name == input.path.item)?.id;
     try {
       if (timeMode() == "live") {

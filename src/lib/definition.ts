@@ -52,6 +52,7 @@ export type OverviewCardsSchema = BasicSchema & {
   set: {
     id: string;
     name: string;
+    icons?: string[];
   };
   config: {
     live_range: number;
@@ -65,6 +66,7 @@ export type OverviewCardGroupSchema = BasicSchema & {
   sets: {
     id: string;
     name: string;
+    icons?: string[];
   }[];
   config: {
     live_range: number;

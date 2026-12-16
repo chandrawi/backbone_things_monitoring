@@ -69,6 +69,7 @@ export default function DataSetLogView(props: DatasetLogViewProps) {
 
   // get models from data set definition based on set id in overview schema
   const [model_config, {refetch: refetchConfig}] = createResource(input, async (input) => {
+    if (!input.server.address) return;
     try {
       const set_id = input.data_log.sets?.find((item) => item.name == input.path.item)?.id;
       const set = await read_set(input.server, { id: set_id ? set_id : "" });
@@ -89,6 +90,7 @@ export default function DataSetLogView(props: DatasetLogViewProps) {
 
   // get data schema based on device id in data_log schema and time mode setting
   const [data, {refetch: refetchData} ] = createResource(input, async (input) => {
+    if (!input.server.address) return [];
     const set_id = input.data_log.sets.find((item) => item.name == input.path.item)?.id;
     try {
       if (timeMode() == "live") {

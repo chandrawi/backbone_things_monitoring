@@ -33,6 +33,7 @@ export default function OverviewCards(props: OverviewCardsProps) {
 
   // get models from data set definition based on set id in overview schema
   const [model_config, {refetch: refetchConfig}] = createResource(input, async (input) => {
+    if (!input.server.address) return [];
     try {
       const set = await read_set(input.server, { id: input.overview.set.id });
       const model_ids = set.members.map(member => member.model_id);
@@ -53,6 +54,7 @@ export default function OverviewCards(props: OverviewCardsProps) {
 
   // get data set schema based on set id in overview schema and time later setting
   const [dataset, {refetch: refetchData}] = createResource(input, async (input) => {
+    if (!input.server.address) return [];
     const tEnd = Date.now();
     const tBegin = tEnd - timeLater();
     try {
@@ -76,6 +78,7 @@ export default function OverviewCards(props: OverviewCardsProps) {
   function datasetLast() {
     const configs = model_config();
     const datasets = dataset();
+    const icons = props.overview.set.icons ?? [];
     if (datasets && configs && configs.length) {
       const dataset = datasets[datasets.length-1];
       const dataLast = [];
@@ -90,7 +93,8 @@ export default function OverviewCards(props: OverviewCardsProps) {
           data: dataset ? Number(dataset.data[i]) : null,
           scale: scale,
           symbol: symbol,
-          precission: precission
+          precission: precission,
+          icon: icons[i]
         });
       }
       return dataLast;
@@ -212,7 +216,10 @@ export default function OverviewCards(props: OverviewCardsProps) {
               <div class="xs:rounded-sm border border-slate-200 dark:border-slate-700">
                 <div class="flex flex-row justify-center items-center bg-gray-100 dark:bg-gray-800">
                   <div class="mx-3 my-2 flex flex-row items-center font-medium">
-                    <span class="align-middle text-md font-semibold text-sky-900 dark:text-sky-200">{String(item.scale)}&nbsp;</span>
+                    <Show when={item.icon}>
+                      <span style={icon(item.icon)} class="icon size-6 mr-2 bg-slate-900 dark:bg-slate-200"></span>
+                    </Show>
+                    <span class="align-middle text-base font-semibold text-sky-900 dark:text-sky-200">{String(item.scale)}&nbsp;</span>
                   </div>
                 </div>
                 <div class="flex flex-row justify-center pt-5 pb-4 bg-white dark:bg-gray-900">

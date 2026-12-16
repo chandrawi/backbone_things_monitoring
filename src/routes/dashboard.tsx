@@ -1,7 +1,7 @@
 import { Title } from "@solidjs/meta";
 import { RouteSectionProps } from "@solidjs/router";
 import { onMount, Show, Suspense, createEffect } from "solid-js";
-import { darkTheme, session, setResourceAdress } from "~/lib/store";
+import { darkTheme, session, setAuthAdress, setResourceAdress } from "~/lib/store";
 import { dashboardPath } from "~/lib/utility";
 import { useBbthings } from "~/context/BbthingsContext";
 import { DashboardProvider } from "~/context/DashboardContext";
@@ -11,12 +11,14 @@ import ErrorUnauthorized from "~/components/miscellaneous/ErrorUnauthorized";
 
 export default function Dashboard(props: RouteSectionProps) {
   // Update resource name on bbthings context using dashboard path then update stored resource address
-  const { resourceSchema, setResourceName } = useBbthings();
+  const { authSchema, resourceSchema, setResourceName } = useBbthings();
   const path = dashboardPath();
   onMount(() => {
     setResourceName(path.name);
   });
   createEffect(() => {
+    const as = authSchema();
+    setAuthAdress(as ? as.address : "");
     const rs = resourceSchema();
     setResourceAdress(rs ? rs.address : "");
   });

@@ -1,4 +1,4 @@
-import { createSignal, createResource, createContext, useContext, JSX, Resource, Accessor, Setter } from "solid-js";
+import { createSignal, createResource, createMemo, createContext, useContext, JSX, Resource, Accessor, Setter } from "solid-js";
 import { DashboardMeta, OverviewSchema, InformationSchema, DataLogSchema } from "~/lib/definition";
 
 type DashboardSchema = OverviewSchema | InformationSchema | DataLogSchema | null;
@@ -14,9 +14,11 @@ const DashboardContext = createContext<DashboardContextType>();
 
 export function DashboardProvider(props: {children: JSX.Element}) {
   const [menuPath, setMenuPath] = createSignal<[string, string]>(["", ""]);
+  const dashboardName = createMemo(() => menuPath()[0]);
 
   // get meta data of the dashboard based on the dashboard name
-  const [meta] = createResource<DashboardMeta, [string, string]>(menuPath, async ([name, _]) => {
+  const [meta] = createResource<DashboardMeta, string>(dashboardName, async (name) => {
+    if (name === "") return {};
     try {
       const response = await fetch(`/schema/dashboard/${name}/meta.json`);
       return await response.json();
