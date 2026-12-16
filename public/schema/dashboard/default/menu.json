@@ -3,90 +3,90 @@
   "parent_id": 0,
   "name": "overview",
   "text": "Overview",
-  "icon": "icon-overview",
+  "icon": "/page/overview",
   "link": ""
 }, {
   "id": 1,
   "parent_id": 1,
   "name": "information",
   "text": "Information",
-  "icon": "icon-information",
+  "icon": "/page/information",
   "link": ""
 }, {
   "id": 2,
   "parent_id": 1,
   "name": "description",
   "text": "Description",
-  "icon": "icon-list_square",
+  "icon": "/page/description",
   "link": ""
 }, {
   "id": 3,
   "parent_id": 1,
   "name": "specification",
   "text": "Specification",
-  "icon": "icon-list_square",
+  "icon": "/page/specification",
   "link": ""
 }, {
   "id": 4,
   "parent_id": 4,
   "name": "data_log",
   "text": "Data Log",
-  "icon": "icon-data",
+  "icon": "/page/data",
   "link": ""
 }, {
   "id": 5,
   "parent_id": 4,
   "name": "sensor_a",
   "text": "Sensor A",
-  "icon": "icon-list_square",
+  "icon": "/device/flow_sensor",
   "link": "/data_log/sensor_a/sensor_a_1"
 }, {
   "id": 6,
   "parent_id": 4,
   "name": "sensor_b",
   "text": "Sensor B",
-  "icon": "icon-list_square",
+  "icon": "/device/tss_sensor",
   "link": "/data_log/sensor_b/sensor_b_1"
 }, {
   "id": 7,
   "parent_id": 4,
   "name": "sensor_c",
   "text": "Sensor C",
-  "icon": "icon-list_square",
+  "icon": "/device/ph_sensor",
   "link": "/data_log/sensor_c/sensor_c_1"
 }, {
   "id": 8,
   "parent_id": 4,
   "name": "sensor_d",
   "text": "Sensor D",
-  "icon": "icon-list_square",
+  "icon": "/device/cod_sensor",
   "link": "/data_log/sensor_d/sensor_d_1"
 }, {
   "id": 9,
   "parent_id": 4,
   "name": "sensor_e",
   "text": "Sensor E",
-  "icon": "icon-list_square",
+  "icon": "/device/nh3n_sensor",
   "link": "/data_log/sensor_e/sensor_e_1"
 }, {
   "id": 10,
   "parent_id": 4,
   "name": "power_monitor",
   "text": "Power Monitor",
-  "icon": "icon-list_square",
+  "icon": "/device/power_monitor",
   "link": "/data_log/power_monitor/power_monitor"
 }, {
   "id": 11,
   "parent_id": 11,
   "name": "dataset_log",
   "text": "Data Set",
-  "icon": "icon-data_buffer",
+  "icon": "/page/data_buffer",
   "link": ""
 }, {
   "id": 12,
   "parent_id": 12,
   "name": "administrator",
   "text": "Administrator",
-  "icon": "icon-administrator",
+  "icon": "/page/administrator",
   "link": "/admin"
 }]

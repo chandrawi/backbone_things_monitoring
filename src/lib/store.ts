@@ -95,8 +95,8 @@ function deleteAllCookies(namePrefix: string): void {
  */
 
 export const langs = [
-  { name: "ID", icon: "/icon/fi-id.svg" }, 
-  { name: "EN", icon: "/icon/fi-gb.svg" }
+  { name: "ID", icon: "/icon/flag/fi-id.svg" }, 
+  { name: "EN", icon: "/icon/flag/fi-gb.svg" }
 ];
 
 export const [lang, setLang] = createRoot(() => {

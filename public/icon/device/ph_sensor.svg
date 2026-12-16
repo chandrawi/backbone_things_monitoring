@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" xmlns:c2pa="http://c2pa.org/manifest">
+  <title>ph_sensor</title>
+  <g fill="none" stroke="#000" stroke-width="24" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M40 200H72V440Q72 472 104 472H296Q328 472 328 440V200H360"/>
+    <path d="M72 300Q104 280 136 300T200 300T264 300T328 300"/>
+    <rect x="164" y="88" width="72" height="272" rx="20"/>
+    <circle cx="200" cy="394" r="30"/>
+    <path d="M200 88V64Q200 40 232 40H348Q396 40 396 88V150"/>
+    <rect x="316" y="150" width="164" height="112" rx="18" fill="#fff"/>
+    <path d="M350 242V196H367a17 17 0 0 1 0 34H350"/>
+    <path d="M409 180V230M446 180V230M409 205H446"/>
+  </g>
+</svg>

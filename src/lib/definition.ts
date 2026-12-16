@@ -84,6 +84,7 @@ export type InformationSpecificationSchema = BasicSchema & {
   component: string;
   table: {
     title: string;
+    icon: string;
     rows: string[][];
   }[];
 };

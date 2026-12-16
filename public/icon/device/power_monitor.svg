@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <title>power_monitor</title>
+  <defs>
+    <mask id="gap" maskUnits="userSpaceOnUse" x="0" y="0" width="512" height="512">
+      <rect width="512" height="512" fill="#fff"/>
+      <path d="M283 58 128 268 220 286 188 456 344 232 252 214Z" fill="#000" stroke="#000" stroke-width="46" stroke-linejoin="round"/>
+    </mask>
+  </defs>
+  <rect x="15" y="115" width="444" height="280" rx="42" fill="none" stroke="currentColor" stroke-width="30" mask="url(#gap)"/>
+  <rect x="468" y="180" width="44" height="151" rx="16" fill="currentColor"/>
+  <path d="M283 58 128 268 220 286 188 456 344 232 252 214Z" fill="currentColor" stroke="currentColor" stroke-width="20" stroke-linejoin="round"/>
+</svg>

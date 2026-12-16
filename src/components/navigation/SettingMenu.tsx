@@ -1,11 +1,12 @@
 import { For } from "solid-js";
 import { langs, lang, setLang, darkTheme, setDarkTheme, session } from "~/lib/store";
+import { icon } from "~/lib/utility";
 
 export default function SettingMenu() {
   return (
     <div class="dropdown">
-      <button tabindex="0" title="Setting" class="h-full pr-2 pt-1">
-        <span class="icon-setting text-2xl text-gray-500 hover:text-sky-800 dark:hover:text-sky-300"></span>
+      <button tabindex="0" title="Setting" class="h-full pl-0.5 pr-1.5 pb-1.5">
+        <span style={icon("/basic/setting")} class="icon block size-6 mt-1.5 bg-gray-500 hover:bg-sky-800 dark:hover:bg-sky-300"></span>
       </button>
       <div class="flex flex-row justify-end">
         <div class="dropdown-content min-w-28 bg-white shadow-md-res shadow-slate-200 rounded-b-sm dark:bg-gray-800 dark:shadow-slate-950">
@@ -26,8 +27,8 @@ export default function SettingMenu() {
             <div class="flex items-end justify-center">
               <div class="w-11 h-5 px-0.5 bg-slate-500 rounded-full flex flex-row items-center justify-between">
                 <div classList={{ hidden: !darkTheme() }} class="w-4 h-4 bg-slate-100 rounded-full"></div>
-                <span classList={{ hidden: darkTheme() }} class="icon-theme_light text-[1.125rem] text-gray-100"></span>
-                <span classList={{ hidden: !darkTheme() }} class="icon-theme_dark text-[1.125rem] text-gray-100"></span>
+                <span classList={{ hidden: darkTheme() }} style={icon("/basic/theme_light")} class="icon size-4.5 bg-gray-100"></span>
+                <span classList={{ hidden: !darkTheme() }} style={icon("/basic/theme_dark")} class="icon size-4.5 bg-gray-100"></span>
                 <div classList={{ hidden: darkTheme() }} class="w-4 h-4 bg-slate-100 rounded-full"></div>
               </div>
             </div>

@@ -3,7 +3,7 @@ import { useSearchParams } from "@solidjs/router";
 import { RpcError, StatusCode } from 'grpc-web';
 import { read_set, list_model_by_ids, list_data_set_by_range } from "bbthings_grpc/resource";
 import { session, setSession, resourceServer } from "~/lib/store";
-import { dateToString, rangeName } from "~/lib/utility";
+import { icon, dateToString, rangeName } from "~/lib/utility";
 import { OverviewCardsSchema } from "~/lib/definition";
 import { useBbthings } from "~/context/BbthingsContext";
 import LoadingData from "../miscellaneous/LoadingData";
@@ -169,7 +169,7 @@ export default function OverviewCards(props: OverviewCardsProps) {
         <div class="w-full max-w-3xl xs:rounded-sm border border-slate-200 dark:border-slate-700">
           <div class="w-full flex flex-row items-center justify-between bg-gray-100 dark:bg-gray-800">
             <div class="mx-2 my-1.5 flex flex-row items-center font-semibold">
-              <span class={(props.overview.icon ? props.overview.icon : "icon-list_square") + " text-[1.5rem] align-middle"}></span>
+              <span style={icon(props.overview.icon)} class="icon size-6 mr-1"></span>
               <span class="ml-1 align-middle">{props.overview.text}&nbsp;</span>
             </div>
           </div>

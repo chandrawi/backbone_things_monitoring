@@ -17,8 +17,9 @@
       "table": [
         {
           "title": "Sensor Flow",
+          "icon": "/device/flow_sensor",
           "rows": [
-            ["model", "BOQU BQ-OCFM"],
+            ["Model", "BOQU BQ-OCFM"],
             ["Rentang ukur", "0.1 L/s ‒ 10 m³/s"],
             ["Resolusi", "1 mm"],
             ["Akurasi", "±3% FS Flow, ±0.3% FS Level"],
@@ -28,8 +29,9 @@
         },
         {
           "title": "Sensor TSS",
+          "icon": "/device/tss_sensor",
           "rows": [
-            ["model", "BOQU ZDYG-2087-01"],
+            ["Model", "BOQU ZDYG-2087-01"],
             ["Rentang ukur", "0.01 ‒ 20000 mg/L,0.01 ‒ 45000 mg/L ,0.01 ‒ 120000 mg/L"],
             ["Resolusi", "≤± 5% nilai ukur"],
             ["Temperatur kerja", "0 °C ‒ 45 °C"],

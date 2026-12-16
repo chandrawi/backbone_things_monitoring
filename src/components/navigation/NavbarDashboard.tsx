@@ -1,4 +1,5 @@
 import { Show, createSignal } from "solid-js";
+import { icon } from "~/lib/utility";
 import TitleMenuDashboard from "./TitleMenuDashboard";
 import SearchMenu from "./SearchMenu";
 import SettingMenu from "./SettingMenu";
@@ -13,7 +14,7 @@ export default function NavbarDashboard() {
       <div class="md:min-w-62.5 md:w-[20%] w-auto h-full flex flex-row justify-center px-2 xs:px-3 md:px-4">
         <button class="md:hidden h-full flex items-center">
           <label for="sidebar" class="drawer-button cursor-pointer h-5">
-            <span class="icon-menu_list text-[1.25rem]"></span>
+            <span style={icon("/basic/menu_list")} class="icon size-5"></span>
           </label>
         </button>
         <div class="h-full flex flex-row items-center">

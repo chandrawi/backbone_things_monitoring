@@ -3,7 +3,7 @@ import { useSearchParams } from "@solidjs/router";
 import { RpcError, StatusCode } from 'grpc-web';
 import { list_data_by_range, read_model } from "bbthings_grpc/resource";
 import { session, setSession, resourceServer } from "~/lib/store";
-import { dashboardPath, dateToString, rangeName, exportToCsv } from "~/lib/utility";
+import { dashboardPath, icon, dateToString, rangeName, exportToCsv } from "~/lib/utility";
 import { DataLogSchema, DataLogViewSchema } from "~/lib/definition";
 import { useBbthings } from "~/context/BbthingsContext";
 import { DataTable, TableColumns, TableRowData } from "~/components/table/DataTable";
@@ -303,7 +303,7 @@ export default function DataLogView(props: DataLogViewProps) {
         <div class="w-full max-w-3xl xs:rounded-sm border border-slate-200 dark:border-slate-700">
           <div class="w-full flex flex-row items-center justify-between bg-gray-100 dark:bg-gray-800">
             <div class="mx-2 my-1.5 flex flex-row items-center font-semibold">
-              <span class={(data_log() ? data_log()?.icon : "icon-list_square") + " text-[1.5rem] align-middle"}></span>
+              <span style={icon(data_log()?.icon)} class="icon size-6 mr-1"></span>
               <span class="ml-1 align-middle">{data_log()?.text}&nbsp;</span>
             </div>
             <div class="mx-3 my-auto flex flex-row text-sm">
@@ -386,7 +386,7 @@ export default function DataLogView(props: DataLogViewProps) {
                   <div class="flex flex-row items-center bg-gray-100 dark:bg-gray-800">
                     <div class="mx-3 my-1.5 flex flex-row items-center font-medium">
                       <span class="align-middle text-sm">{deviceMeta()?.name}&nbsp;</span>
-                      <span class="icon-chevron_right align-middle text-[0.875rem]"></span>
+                      <span style={icon("/basic/chevron_right")} class="icon size-2.5 mx-0.5"></span>
                       <span class="align-middle text-sm">&nbsp;{item.content}</span>
                     </div>
                   </div>
@@ -422,11 +422,11 @@ export default function DataLogView(props: DataLogViewProps) {
               <div class="flex flex-row items-center justify-center bg-gray-100 dark:bg-gray-800">
                 <Show when={deviceMeta() && dataTable()}>
                   <button 
-                    class="my-1.5 px-2 py-0.5 bg-sky-700 text-gray-100 hover:bg-sky-800 rounded-sm hover:text-white cursor-pointer" 
+                    class="group flex items-center my-1.5 px-2 py-0.5 bg-sky-700 hover:bg-sky-800 rounded-sm cursor-pointer" 
                     onclick={() => exportToCsv(deviceMeta()!.name, dataTable()!)}
                   >
-                    <span class="icon-download text-sm align-middle mr-1"></span>
-                    <span class="text-sm">Download</span>
+                    <span style={icon("/basic/download")} class="icon size-3 mr-1 bg-gray-200 group-hover:bg-white"></span>
+                    <span class="text-sm text-gray-100 group-hover:text-white">Download</span>
                   </button>
                 </Show>
               </div>

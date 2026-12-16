@@ -1,8 +1,10 @@
 import { For } from "solid-js";
+import { icon } from "~/lib/utility";
 
 interface SpecificationTableProps {
   table: {
     title: string;
+    icon: string;
     rows: string[][];
   }[]
 }
@@ -16,7 +18,7 @@ export default function SpecificationTable(props: SpecificationTableProps) {
           <div class="w-full max-w-3xl xs:rounded-sm border border-slate-200 dark:border-slate-700">
             <div class="flex flex-row items-center bg-gray-100 dark:bg-gray-800">
               <div class="mx-3 my-1.5 flex flex-row items-center font-semibold">
-                <span class="icon-list_square text-[1.5rem] align-middle"></span>
+                <span style={icon(item.icon)} class="icon size-6"></span>
                 <span class="ml-1.5 align-middle">{item.title}&nbsp;</span>
               </div>
             </div>
@@ -38,7 +40,7 @@ export default function SpecificationTable(props: SpecificationTableProps) {
                   <For each={item.rows}>{(row, i) =>
                     <tr class="even:bg-gray-50 border-b border-gray-100 dark:border-gray-700 dark:even:bg-gray-800">
                       <td class="flex items-center px-2 py-1 text-left">
-                        <div class="icon-list_circle mr-1 text-[0.75rem] align-middle h-full"></div>
+                        <div style={icon("/basic/list_circle")} class="icon mr-1.5 size-2"></div>
                         <div>{row[0]}&nbsp;</div>
                       </td>
                       <td class="px-2 py-1 text-left">{row[1]}&nbsp;</td>

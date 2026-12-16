@@ -1,13 +1,13 @@
 {
   "name": "dataset_log",
   "text": "Data Set",
-  "icon": "icon-data_buffer",
+  "icon": "/page/data_buffer",
   "mode": "single",
   "children": [
     {
       "name":"sparing_sensors",
       "text": "Sparing Sensors",
-      "icon": "icon-list_square",
+      "icon": "/device/sparing_sensors",
       "sets": [
         { "id": "0944dd19-a398-495a-bfc1-b5899ce4056c", "name": "sparing_sensors" }
       ],

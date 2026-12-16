@@ -1,4 +1,5 @@
 import { Show, For, createSignal } from "solid-js";
+import { icon } from "~/lib/utility";
 
 // Define shape of individual column configuration
 export interface ColumnConfig {
@@ -134,11 +135,11 @@ export function DataTable(props: DataTableProps) {
                   <div class={`flex flex-row items-center ${align(col)}`}>
                     <span>{props.columns[col].content}</span>
                     <Show when={sortableList()[col]}>
-                      <button type="button" class="flex flex-col ml-1 my-auto text-xs leading-none">
-                        <span class={`icon-chevron_up ${sortDirection()[col] !== true ? " text-gray-300 dark:text-gray-700" : ""}`}
+                      <button type="button" class="flex flex-col ml-1 my-auto leading-none">
+                        <span style={icon("/basic/chevron_up")} class={`icon size-3 ${sortDirection()[col] !== true ? " bg-gray-300 dark:bg-gray-700" : ""}`}
                           onClick={() => sortColumn(col, true)}
                         />
-                        <span class={`icon-chevron_down ${sortDirection()[col] !== false ? " text-gray-300 dark:text-gray-700" : ""}`}
+                        <span style={icon("/basic/chevron_down")} class={`icon size-3 ${sortDirection()[col] !== false ? " bg-gray-300 dark:bg-gray-700" : ""}`}
                           onClick={() => sortColumn(col, false)}
                         />
                       </button>
@@ -193,7 +194,7 @@ export function DataTable(props: DataTableProps) {
 
         <div class="h-5 my-1 flex flex-row flex-wrap text-xs text-gray-50">
           <button type="button" onClick={() => switchPage(0)} class="flex flex-row items-stretch bg-slate-500 hover:bg-sky-800 mr-1">
-            <span class="icon-arrow_fill_left text-base leading-none px-0.5 my-auto" />
+            <span style={icon("/basic/arrow_fill_left")} class="icon size-3.5 px-0.5 my-auto bg-gray-50" />
           </button>
           <For each={pageList()}>
             {(page) => (
@@ -203,7 +204,7 @@ export function DataTable(props: DataTableProps) {
             )}
           </For>
           <button type="button" onClick={() => switchPage(Math.max(0, pageCount() - 1))} class="flex flex-row bg-slate-500 hover:bg-sky-800 ml-1">
-            <span class="icon-arrow_fill_right text-base leading-none px-0.5 my-auto" />
+            <span style={icon("/basic/arrow_fill_right")} class="icon size-3.5 px-0.5 my-auto bg-gray-50" />
           </button>
         </div>
       </div>

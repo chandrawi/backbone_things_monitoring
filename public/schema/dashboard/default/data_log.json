@@ -1,13 +1,13 @@
 {
   "name": "data_log",
   "text": "Data Log",
-  "icon": "icon-data",
+  "icon": "/page/data",
   "mode": "flat",
   "children": [
     {
       "name": "sensor_a",
       "text": "Sensor A",
-      "icon": "icon-list_square",
+      "icon": "/device/flow_sensor",
       "model_id": "1465e00f-41bb-4d74-88ad-67e7bcdf6181",
       "model_index": [0],
       "devices": [
@@ -26,7 +26,7 @@
     {
       "name": "sensor_b",
       "text": "Sensor B",
-      "icon": "icon-list_square",
+      "icon": "/device/tss_sensor",
       "model_id": "4728932b-7e61-4793-a0cc-e3a9b789ebcf",
       "model_index": [0],
       "devices": [
@@ -45,7 +45,7 @@
     {
       "name": "sensor_c",
       "text": "Sensor C",
-      "icon": "icon-list_square",
+      "icon": "/device/ph_sensor",
       "model_id": "7a07c4a7-517b-4c0b-93ac-703a0d1be8e3",
       "model_index": [0],
       "devices": [
@@ -64,7 +64,7 @@
     {
       "name": "sensor_d",
       "text": "Sensor D",
-      "icon": "icon-list_square",
+      "icon": "/device/cod_sensor",
       "model_id": "979b5263-9df6-4434-b870-e00b0855d7ed",
       "model_index": [0],
       "devices": [
@@ -83,7 +83,7 @@
     {
       "name": "sensor_e",
       "text": "Sensor E",
-      "icon": "icon-list_square",
+      "icon": "/device/nh3n_sensor",
       "model_id": "bf95f00f-d59f-4fc6-8979-31a5500faecb",
       "model_index": [0],
       "devices": [
@@ -102,7 +102,7 @@
     {
       "name": "power_monitor",
       "text": "Power Monitor",
-      "icon": "icon-list_square",
+      "icon": "/device/power_monitor",
       "model_id": "cfe2c3d4-a44d-4ad9-8660-3c122e5caf89",
       "model_index": [1,2,5,6],
       "devices": [

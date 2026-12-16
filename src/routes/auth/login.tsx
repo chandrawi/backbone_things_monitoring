@@ -4,6 +4,7 @@ import { useNavigate } from "@solidjs/router";
 import { RpcError, StatusCode } from 'grpc-web';
 import { user_login } from "bbthings_grpc/auth";
 import { setSession, authServer, setAuthToken, setResourceToken } from "~/lib/store";
+import { icon } from "~/lib/utility";
 
 export default function Login() {
   const navigate = useNavigate();
@@ -61,7 +62,7 @@ export default function Login() {
       <div class="w-full min-h-[calc(100vh-3.5rem)] pb-14 flex items-center justify-center">
         <div class="bg-white rounded-sm shadow-md shadow-slate-300 dark:bg-gray-900 dark:shadow-slate-950">
           <div class="flex flex-row px-5 pt-4 pb-2 border-b border-slate-200 dark:border-slate-700">
-            <span class="icon-monitoring text-[1.5rem]"></span>
+            <span style={icon("/basic/monitoring")} class="icon size-6"></span>
             <span class="ml-2 text-xl font-medium">Monitoring</span>
           </div>
           <form action="#" class="px-5 pt-3 pb-5 text-base" onsubmit={submitLogin}>

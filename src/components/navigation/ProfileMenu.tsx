@@ -1,6 +1,7 @@
 import { Show, Suspense, createResource, createMemo } from "solid-js";
 import { read_user } from "bbthings_grpc/auth";
 import { session, authServer } from "~/lib/store";
+import { icon } from "~/lib/utility";
 
 export default function ProfileMenu() {
 
@@ -33,7 +34,7 @@ export default function ProfileMenu() {
       <div class="h-full xl:ml-2 text-sm">
         <a href="/auth/login" class="group h-full flex flex-col lg:flex-row items-center justify-center font-medium">
           <span class="mr-1 hidden lg:inline group-hover:text-sky-800 dark:group-hover:text-sky-300">Login</span>
-          <span class="icon-login text-[1.5rem] lg:text-[2rem] text-sky-700"></span>
+          <span style={icon("/basic/login")} class="icon size-6 lg:size-8 lg:mr-1.5 bg-sky-700"></span>
           <span class="mr-1 lg:hidden group-hover:text-sky-800 dark:group-hover:text-sky-300">Login</span>
         </a>
       </div>
@@ -46,12 +47,12 @@ export default function ProfileMenu() {
               {userData() ? userData()?.name : "Username"}
             </Suspense>
           </span>
-          <div class="w-9 h-9 relative rounded-full border-2 border-sky-700 flex items-center justify-center">
-            <span class="icon-user_circle text-[2.25rem] text-sky-700"></span>
+          <div class="w-9 h-9 relative flex items-center justify-center">
+            <span style={icon("/basic/user_circle")} class="icon size-9 bg-sky-700"></span>
             {/* <span class="h-4 -mt-6 px-1 inline-block absolute left-6 align-middle text-gray-100 text-[0.6875rem] rounded-md bg-red-700">25</span> */}
           </div>
           <div class="hidden xs:flex flex-row items-center h-full pt-3 ml-1 -mr-2 ">
-            <span class="icon-arrow_fill_down text-lg text-sky-700"></span>
+            <span style={icon("/basic/arrow_fill_down")} class="icon size-4 bg-sky-700"></span>
           </div>
         </button>
         <div class="w-full flex flex-row justify-end">
@@ -62,25 +63,25 @@ export default function ProfileMenu() {
               </Suspense>
             </span>
             <a class="w-full h-8 px-3 flex flex-row items-center border-t border-slate-200 hover:text-sky-800 dark:border-slate-700 dark:hover:text-sky-300">
-              <span class="icon-user text-[1rem] w-5 ml-0.5"></span>
-              <span class="ml-1.5">Profile</span>
+              <span style={icon("/basic/user")} class="icon size-5 w-5"></span>
+              <span class="ml-2">Profile</span>
             </a>
             <a class="w-full h-8 px-3 flex flex-row items-center border-t border-slate-200 hover:text-sky-800 dark:border-slate-700 dark:hover:text-sky-300">
-              <span class="icon-message text-[1rem] w-5"></span>
-              <span class="ml-1.5">Message</span>
+              <span style={icon("/basic/message")} class="icon size-4 w-5"></span>
+              <span class="ml-2">Message</span>
               <div class="grow h-full flex flex-row items-center justify-end">
                 {/* <span class="h-4 px-1 bg-red-700 rounded-md text-[0.6875rem] text-gray-100">20</span> */}
               </div>
             </a>
             <a class="w-full h-8 px-3 flex flex-row items-center border-t border-slate-200 hover:text-sky-800 dark:border-slate-700 dark:hover:text-sky-300">
-              <span class="icon-task text-[1.25rem] w-5"></span>
+              <span style={icon("/basic/task")} class="icon size-5 w-5"></span>
               <span class="ml-2">Task</span>
               <div class="grow h-full flex flex-row items-center justify-end">
                 {/* <span class="h-4 px-1 bg-red-700 rounded-md text-[0.6875rem] text-gray-100">5</span> */}
               </div>
             </a>
             <a href="/auth/logout" class="w-full h-8 px-3 flex flex-row items-center border-t border-slate-200 hover:text-sky-800 dark:border-slate-700 dark:hover:text-sky-300">
-              <span class="icon-logout text-[1.25rem] w-5"></span>
+              <span style={icon("/basic/logout")} class="icon size-5 w-5"></span>
               <span class="ml-2">Logout</span>
             </a>
           </div>

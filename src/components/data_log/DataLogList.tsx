@@ -1,7 +1,7 @@
 import { createSignal } from "solid-js";
 import { useSearchParams } from "@solidjs/router";
 import { DataLogSchema } from "~/lib/definition";
-import { dashboardPath } from "~/lib/utility";
+import { dashboardPath, icon } from "~/lib/utility";
 import { DataTable, TableColumns, TableRowData } from "../table/DataTable";
 
 interface DataLogListProps {
@@ -56,9 +56,9 @@ export default function DataLogList(props: DataLogListProps) {
     };
   }
 
-  const cell_type = (type: string, icon: string) => 
+  const cell_type = (type: string, iconPath: string) => 
     <div class="flex items-center">
-      <span class={icon + " text-[1.25rem] my-auto mr-1"}></span>
+      <span style={icon(iconPath)} class="icon size-5 my-auto mr-1.5"></span>
       <span>{type}</span>
     </div>
   ;
@@ -90,7 +90,7 @@ export default function DataLogList(props: DataLogListProps) {
       <div class="w-full max-w-3xl xs:rounded-sm border border-slate-200 dark:border-slate-700">
         <div class="w-full flex flex-row items-center justify-between bg-gray-100 dark:bg-gray-800">
           <div class="mx-3 my-1.5 flex flex-row items-center font-semibold">
-            <span class={(props.data_log.icon ? props.data_log.icon : "icon-list_square") + " text-[1.5rem] align-middle"}></span>
+            <span style={icon(props.data_log.icon)} class="icon size-6 align-middle"></span>
             <span class="ml-1.5 align-middle">{props.data_log.text}&nbsp;</span>
           </div>
           <div class="mx-3 my-auto flex flex-row text-sm">

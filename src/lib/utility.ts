@@ -13,8 +13,8 @@ export function dashboardPath(): DashboardPath {
   return { name: name, menu: menu, submenu: submenu, item: item };
 }
 
-export function iconStyle(iconPath?: string): string {
-  const path = "/icon" + (iconPath ? iconPath : "/dashboard/dashboard") + ".svg";
+export function icon(iconPath?: string): string {
+  const path = "/icon" + (iconPath ? iconPath : "/basic/square") + ".svg";
   return "mask-image: url('" + path + "'); -webkit-mask-image: url('" + path + "');"
 }
 

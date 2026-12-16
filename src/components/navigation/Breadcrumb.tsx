@@ -1,5 +1,5 @@
 import { createSignal, Show, For } from "solid-js";
-import { dashboardPath, clickOutside } from "~/lib/utility";
+import { dashboardPath, icon, clickOutside } from "~/lib/utility";
 
 interface BreadcrumbSchema {
   name: string;
@@ -80,7 +80,7 @@ export default function Breadcrumb(props: BreadcrumbProps) {
       <a href={setLink([parent().name])} class="hover:text-sky-800 dark:hover:text-sky-300">
         {parent().text}
       </a>
-      <span class="icon-arrow_fill_right text-[0.75rem] text-sky-800 dark:text-sky-300 px-1"></span>
+      <span style={icon("/basic/arrow_fill_right")} class="icon size-3 bg-sky-800 dark:bg-sky-300 px-2.5"></span>
 
       <Show when={mode() == "nested"}>
         <Show when={children2().length} fallback={
@@ -90,7 +90,7 @@ export default function Breadcrumb(props: BreadcrumbProps) {
               use:clickOutsideDirective={() => setDropdown1(true)}
             >
               <span class="w-full text-center">{child1Text() ? child1Text() : "————"}</span>
-              <span class="icon-arrow_fill_down text-[0.75rem] ml-1"></span>
+              <span style={icon("/basic/arrow_fill_down")} class="icon size-3 ml-1"></span>
             </button>
             <div classList={{ hidden: dropdown1() }} class="min-w-full absolute flex flex-col justify-center bg-white shadow-md shadow-slate-200 dark:shadow-slate-950 dark:bg-slate-800">
               <For each={children1()}>
@@ -107,7 +107,7 @@ export default function Breadcrumb(props: BreadcrumbProps) {
             {child1Text()}
           </a>
           <Show when={children2().length}>
-            <span class="icon-arrow_fill_right text-[0.75rem] text-sky-800 dark:text-sky-300 px-1"></span>
+            <span style={icon("/basic/arrow_fill_right")} class="icon size-3 bg-sky-800 dark:bg-sky-300 px-2.5"></span>
           </Show>
         </Show>
       </Show>
@@ -120,7 +120,7 @@ export default function Breadcrumb(props: BreadcrumbProps) {
             use:clickOutsideDirective={() => setDropdown2(true)}
           >
             <span class="w-full text-center">{child2Text() ? child2Text() : "————"}</span>
-            <span class="icon-arrow_fill_down text-[0.75rem] ml-1"></span>
+            <span style={icon("/basic/arrow_fill_down")} class="icon size-3 ml-1"></span>
           </button>
           <div classList={{ hidden: dropdown2() }} class="min-w-full absolute flex flex-col justify-center bg-white shadow-md shadow-slate-200 dark:shadow-slate-950 dark:bg-slate-800">
             <For each={children2()}>
