@@ -5,11 +5,11 @@ import { icon } from "~/lib/utility";
 export default function SettingMenu() {
   return (
     <div class="dropdown">
-      <button tabindex="0" title="Setting" class="h-full pl-0.5 pr-1.5 pb-1.5">
-        <span style={icon("/basic/setting")} class="icon block size-6 mt-1.5 bg-gray-500 hover:bg-sky-800 dark:hover:bg-sky-300"></span>
+      <button tabindex="0" title="Setting" class="h-full flex items-center pl-0.5 pr-1.5">
+        <span style={icon("/basic/setting")} class="icon size-6 bg-gray-500 hover:bg-sky-800 dark:hover:bg-sky-300"></span>
       </button>
       <div class="flex flex-row justify-end">
-        <div class="dropdown-content min-w-28 bg-white shadow-md-res shadow-slate-200 rounded-b-sm dark:bg-gray-800 dark:shadow-slate-950">
+        <div tabindex="-1" class="dropdown-content min-w-28 bg-white shadow-md-res shadow-slate-200 rounded-b-sm dark:bg-gray-800 dark:shadow-slate-950">
           <For each={langs}>
           {(item) => (
             <button class="w-full px-3 py-1.5 flex flex-row items-center border-t border-slate-200 dark:border-slate-700"

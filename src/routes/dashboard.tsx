@@ -29,7 +29,7 @@ export default function Dashboard(props: RouteSectionProps) {
       <div classList={{ dark: darkTheme() }} class="drawer md:drawer-open h-screen overflow-hidden">
         <input id="sidebar" type="checkbox" class="drawer-toggle" checked />
         <NavbarDashboard />
-        <div class="drawer-content min-h-[calc(100vh-3.5rem)] mt-14 px-1.5 py-1.5 bg-slate-50 dark:bg-slate-800 text-gray-800 dark:text-gray-200 overflow-auto scrollbar-custom">
+        <div id="dashboard" class="drawer-content min-h-[calc(100vh-3.5rem)] mt-14 px-1.5 py-1.5 bg-slate-50 dark:bg-slate-800 text-gray-800 dark:text-gray-200 overflow-auto scrollbar-custom">
           <Show when={session().user != null && session().valid} fallback={
             <Show when={session().user == null} fallback={
               <ErrorUnauthorized message="User session has ended" />

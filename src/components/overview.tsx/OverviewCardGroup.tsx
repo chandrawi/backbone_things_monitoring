@@ -118,11 +118,15 @@ export default function OverviewCardGroup(props: OverviewCardGroupProps) {
   }
 
   // Get polling interval from configuration
-  const pollingInterval = config.polling_interval ?? 60000;
+  const pollingInterval = config.polling_interval ?? 0;
   let timeoutId: ReturnType<typeof setTimeout>;
   let isPolling = true;
+  let savedScrollTop = 0;
 
   async function runPolling() {
+    // Save last scroll position before refetch
+    const dashboardEl = document.getElementById("dashboard");
+    savedScrollTop = dashboardEl ? dashboardEl.scrollTop : 0;
     if (!isPolling || document.hidden) return;
     try {
       // Waiting for refetchData to complete before scheduling the next request
@@ -130,8 +134,14 @@ export default function OverviewCardGroup(props: OverviewCardGroupProps) {
     } catch (error) {
       console.error("Polling error:", error);
     } finally {
+      // Return to latest scroll position after refetch and DOM is updated
+      if (dashboardEl) {
+        requestAnimationFrame(() => {
+          dashboardEl.scrollTop = savedScrollTop;
+        });
+      }
       // Schedule the next invocation only if the component still exists & the tab is active
-      if (isPolling && !document.hidden) {
+      if (isPolling && !document.hidden && pollingInterval > 0) {
         timeoutId = setTimeout(runPolling, pollingInterval);
       }
     }
@@ -140,7 +150,7 @@ export default function OverviewCardGroup(props: OverviewCardGroupProps) {
   function handleVisibilityChange() {
     // Stop the timer when tab activity is changed
     clearTimeout(timeoutId);
-    if (!document.hidden) {
+    if (!document.hidden && pollingInterval > 0) {
       // When the tab becomes active again start new cycle.
       runPolling();
     }
@@ -150,7 +160,7 @@ export default function OverviewCardGroup(props: OverviewCardGroupProps) {
     // Register a visibilitychange event listener
     document.addEventListener("visibilitychange", handleVisibilityChange);
     // Start the first timer only if the tab is active when the component loads
-    if (!document.hidden) {
+    if (!document.hidden && pollingInterval > 0) {
       timeoutId = setTimeout(runPolling, pollingInterval);
     }
   });
@@ -188,7 +198,7 @@ export default function OverviewCardGroup(props: OverviewCardGroupProps) {
       <div class="w-full xs:px-1 py-1">
         <div class="w-full max-w-3xl xs:rounded-sm border border-slate-200 dark:border-slate-700">
           <div class="w-full flex flex-row items-center justify-between bg-gray-100 dark:bg-gray-800">
-            <div class="mx-2 my-1.5 flex flex-row items-center font-semibold">
+            <div class="mx-3 my-1.5 flex flex-row items-center font-semibold">
               <span style={icon(props.overview.icon)} class="icon size-6 mr-1"></span>
               <span class="ml-1 align-middle">{props.overview.text}&nbsp;</span>
             </div>

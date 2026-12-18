@@ -202,10 +202,14 @@ export default function DataLogView(props: DataLogViewProps) {
   }
 
   // Get polling interval from configuration
-  const pollingInterval = config()?.polling_interval ?? 60000;
+  const pollingInterval = config()?.polling_interval ?? 0;
   let timeoutId: ReturnType<typeof setTimeout>;
+  let savedScrollTop = 0;
 
   async function runPolling() {
+    // Save last scroll position before refetch
+    const dashboardEl = document.getElementById("dashboard");
+    savedScrollTop = dashboardEl ? dashboardEl.scrollTop : 0;
     if (timeMode() !== "live" || document.hidden) return;
     try {
       // Waiting for refetchData to complete before scheduling the next request
@@ -213,8 +217,14 @@ export default function DataLogView(props: DataLogViewProps) {
     } catch (error) {
       console.error("Polling error:", error);
     } finally {
+      // Return to latest scroll position after refetch and DOM is updated
+      if (dashboardEl) {
+        requestAnimationFrame(() => {
+          dashboardEl.scrollTop = savedScrollTop;
+        });
+      }
       // Schedule the next invocation only if the component still exists & the tab is active
-      if (timeMode() === "live" && !document.hidden) {
+      if (timeMode() === "live" && !document.hidden && pollingInterval > 0) {
         timeoutId = setTimeout(runPolling, pollingInterval);
       }
     }
@@ -233,7 +243,7 @@ export default function DataLogView(props: DataLogViewProps) {
     // Register a visibilitychange event listener
     document.addEventListener("visibilitychange", handleVisibilityChange);
     // Start the first timer only if the tab is active when the component loads
-    if (!document.hidden) {
+    if (!document.hidden && pollingInterval > 0) {
       timeoutId = setTimeout(runPolling, pollingInterval);
     }
   });
@@ -304,7 +314,7 @@ export default function DataLogView(props: DataLogViewProps) {
       <div class="w-full xs:px-1 py-1">
         <div class="w-full max-w-3xl xs:rounded-sm border border-slate-200 dark:border-slate-700">
           <div class="w-full flex flex-row items-center justify-between bg-gray-100 dark:bg-gray-800">
-            <div class="mx-2 my-1.5 flex flex-row items-center font-semibold">
+            <div class="mx-3 my-1.5 flex flex-row items-center font-semibold">
               <span style={icon(data_log()?.icon)} class="icon size-6 mr-1"></span>
               <span class="ml-1 align-middle">{data_log()?.text}&nbsp;</span>
             </div>
@@ -421,14 +431,14 @@ export default function DataLogView(props: DataLogViewProps) {
                   <DataTable columns={columns()!} data={dataTable()!} />
                 </Show>
               </div>
-              <div class="flex flex-row items-center justify-center bg-gray-100 dark:bg-gray-800">
+              <div class="py-1.5 bg-gray-100 dark:bg-gray-800">
                 <Show when={deviceMeta() && dataTable()}>
                   <button 
-                    class="group flex items-center my-1.5 px-2 py-0.5 bg-sky-700 hover:bg-sky-800 rounded-sm cursor-pointer" 
+                    class="group flex items-center mx-auto px-2 py-1 bg-sky-700 text-gray-100 hover:bg-sky-800 rounded-sm hover:text-white cursor-pointer" 
                     onclick={() => exportToCsv(deviceMeta()!.name, dataTable()!)}
                   >
-                    <span style={icon("/basic/download")} class="icon size-3 mr-1 bg-gray-200 group-hover:bg-white"></span>
-                    <span class="text-sm text-gray-100 group-hover:text-white">Download</span>
+                    <span style={icon("/basic/download")} class="icon size-4 mr-1.5 bg-gray-200 group-hover:bg-white"></span>
+                    <span class="text-sm leading-4 text-gray-100 group-hover:text-white">Download</span>
                   </button>
                 </Show>
               </div>

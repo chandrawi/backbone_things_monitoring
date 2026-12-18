@@ -56,7 +56,7 @@ export default function ProfileMenu() {
           </div>
         </button>
         <div class="w-full flex flex-row justify-end">
-          <div class="dropdown-content w-44 -mr-1 pb-0.5 fixed bg-white shadow-md-res shadow-slate-200 rounded-b-sm dark:bg-gray-800 dark:shadow-slate-950">
+          <div tabindex="-1" class="dropdown-content w-44 -mr-1 pb-0.5 fixed bg-white shadow-md-res shadow-slate-200 rounded-b-sm dark:bg-gray-800 dark:shadow-slate-950">
             <span class="w-full h-8 px-4 flex xl:hidden flex-row items-center font-medium border-t border-slate-200 dark:border-slate-700">
               <Suspense fallback={"Username"}>
                 {userData() ? userData()?.name : "Username"}

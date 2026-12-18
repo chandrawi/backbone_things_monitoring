@@ -136,10 +136,10 @@ export function DataTable(props: DataTableProps) {
                     <span>{props.columns[col].content}</span>
                     <Show when={sortableList()[col]}>
                       <button type="button" class="flex flex-col ml-1 my-auto leading-none">
-                        <span style={icon("/basic/chevron_up")} class={`icon size-3 ${sortDirection()[col] !== true ? " bg-gray-300 dark:bg-gray-700" : ""}`}
+                        <span style={icon("/basic/chevron_up")} class={`icon size-2.5 ${sortDirection()[col] !== true ? " bg-gray-300 dark:bg-gray-700" : ""}`}
                           onClick={() => sortColumn(col, true)}
                         />
-                        <span style={icon("/basic/chevron_down")} class={`icon size-3 ${sortDirection()[col] !== false ? " bg-gray-300 dark:bg-gray-700" : ""}`}
+                        <span style={icon("/basic/chevron_down")} class={`icon size-2.5 ${sortDirection()[col] !== false ? " bg-gray-300 dark:bg-gray-700" : ""}`}
                           onClick={() => sortColumn(col, false)}
                         />
                       </button>

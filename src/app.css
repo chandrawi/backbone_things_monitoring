@@ -79,6 +79,6 @@
     visibility: visible;
   }
   .icon {
-    @apply mask-contain mask-no-repeat mask-center size-4 bg-gray-800 dark:bg-gray-200;
+    @apply inline-block mask-contain mask-no-repeat mask-center size-4 bg-gray-800 dark:bg-gray-200;
   }
 }

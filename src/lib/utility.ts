@@ -101,19 +101,6 @@ export function exportToCsv(filename: string, data: object[]): void {
   URL.revokeObjectURL(url);
 }
 
-export function clickOutside(el: HTMLElement, accessor: () => () => void) {
-  const onClick = (e: MouseEvent) => {
-    // If the click happened outside the element, call the function
-    if (!el.contains(e.target as Node)) {
-      accessor()();
-    }
-  };
-  document.body.addEventListener("click", onClick);
-  onCleanup(() => {
-    document.body.removeEventListener("click", onClick);
-  });
-}
-
 export function breadcrumbInformation(s?: InformationSchema) {
   if (!s) return undefined;
   const children1 = [];

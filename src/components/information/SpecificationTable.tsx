@@ -18,8 +18,8 @@ export default function SpecificationTable(props: SpecificationTableProps) {
           <div class="w-full max-w-3xl xs:rounded-sm border border-slate-200 dark:border-slate-700">
             <div class="flex flex-row items-center bg-gray-100 dark:bg-gray-800">
               <div class="mx-3 my-1.5 flex flex-row items-center font-semibold">
-                <span style={icon(item.icon)} class="icon size-6"></span>
-                <span class="ml-1.5 align-middle">{item.title}&nbsp;</span>
+                <span style={icon(item.icon)} class="icon size-6 mr-1"></span>
+                <span class="ml-1 align-middle">{item.title}&nbsp;</span>
               </div>
             </div>
             <div class="w-full xs:px-4 pt-2 pb-3 bg-white dark:bg-gray-900 text-sm">
