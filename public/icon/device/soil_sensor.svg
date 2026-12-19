@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512" fill="none" stroke="currentColor" stroke-width="28">
+  <path d="M136 250V50a36 36 0 0 1 36-36h168a36 36 0 0 1 36 36v200H136z" stroke-linejoin="miter" />
+  <rect x="184" y="64" width="144" height="72" rx="8" />
+  <path d="M196 196h120" stroke-linecap="round" />
+  <path d="M136 250v224a24 24 0 0 0 48 0V250" />
+  <path d="M328 250v224a24 24 0 0 0 48 0V250" />
+  <g stroke-width="36">
+    <path d="M0 344h136" />
+    <path d="M184 344h144" />
+    <path d="M376 344h136" />
+  </g>
+  <g fill="currentColor" stroke="none">
+    <circle cx="52" cy="420" r="28" />
+    <circle cx="256" cy="420" r="28" />
+    <circle cx="460" cy="420" r="28" />
+  </g>
+</svg>

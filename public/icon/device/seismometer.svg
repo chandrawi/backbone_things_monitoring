@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512" fill="none" stroke="currentColor" stroke-width="32" stroke-linecap="round" stroke-linejoin="round">
+  <!-- Rangka Penyangga Tunggal -->
+  <path d="M204 82H62a46 46 0 0 0-46 46v172a46 46 0 0 0 46 46h20" />
+  <path d="M308 82h142a46 46 0 0 1 46 46v172a46 46 0 0 1-46 46h-20" />
+
+  <!-- Engsel Tengah & Jarum Pena -->
+  <rect x="204" y="42" width="104" height="80" rx="20" />
+  <path d="M268 122l44 96" stroke-width="24" />
+
+  <!-- Gulungan Kertas Grafik Utama -->
+  <rect x="84" y="192" width="344" height="278" rx="32" />
+
+  <!-- Gelombang Seismik Tegas -->
+  <path d="M138 334h46l36-52v104l36-52h20l36-52v104l36-52h26" />
+</svg>

@@ -18,7 +18,7 @@ export default function PortalMenu(props: PortalMenuProps) {
             <span style={icon(props.menu.icon)} class="icon size-6 group-hover:bg-sky-800 dark:group-hover:bg-sky-300"></span>
             <span class="font-medium mx-2">{props.menu.text}</span>
           </div>
-          <span style={icon("/basic/arrow_right")} class="icon size-4 mr-3"></span>
+          <span style={icon("/basic/arrow_right")} class="icon size-3.5 mr-3"></span>
         </a>
       </div>
     </div>

@@ -3,10 +3,10 @@
   <defs>
     <mask id="front" maskUnits="userSpaceOnUse" x="0" y="0" width="512" height="512">
       <rect width="512" height="512" fill="#fff"/>
-      <path d="M140 142C140 142 20 269.5 20 376a120 120 0 0 0 240 0C260 269.5 140 142 140 142Z" fill="#000" stroke="#000" stroke-width="72"/>
+      <path d="M140 142C140 142 20 269.5 20 376a120 120 0 0 0 240 0C260 269.5 140 142 140 142Z" fill="#000" stroke="#000" stroke-width="32"/>
     </mask>
   </defs>
   <path d="M340 24.8C340 24.8 204 169.3 204 290a136 136 0 0 0 272 0C476 169.3 340 24.8 340 24.8Z" stroke-width="32" mask="url(#front)"/>
   <path d="M140 142C140 142 20 269.5 20 376a120 120 0 0 0 240 0C260 269.5 140 142 140 142Z" stroke-width="32"/>
-  <g fill="currentColor" stroke="none"><circle cx="108" cy="390" r="17"/><circle cx="172" cy="350" r="17"/><circle cx="150" cy="430" r="17"/><circle cx="372" cy="330" r="17"/></g>
+  <g fill="currentColor" stroke="none"><circle cx="108" cy="390" r="17"/><circle cx="172" cy="350" r="17"/><circle cx="150" cy="430" r="17"/><circle cx="372" cy="330" r="17"/><circle cx="338" cy="220" r="17"/><circle cx="312" cy="285" r="17"/><circle cx="386" cy="261" r="17"/></g>
 </svg>

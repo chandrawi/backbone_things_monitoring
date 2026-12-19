@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" fill="none" stroke="currentColor" stroke-linecap="butt" stroke-linejoin="miter">
+  <title>displacement_sensor</title>
+  <path d="M24 0V512"  stroke-width="48"/>
+  <path d="M496 16V76M496 121V181M496 226V286M496 331V391M496 436V496" stroke-width="32"/>
+  <path d="M90 256H340" stroke-width="32"/>
+  <path d="M320 168L432 256L320 344Z" fill="currentColor" stroke="none"/>
+</svg>

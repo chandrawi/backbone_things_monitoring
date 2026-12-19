@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" fill="currentColor" stroke="none">
+  <title>anemometer</title>
+  <g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M256 64V236M256 236L88 350M256 235.5L424 350" stroke-width="24"/>
+    <path d="M256 236V478" stroke-width="64"/>
+  </g>
+  <circle cx="256" cy="64" r="64"/><circle cx="88" cy="350" r="64"/><circle cx="424" cy="350" r="64"/>
+</svg>

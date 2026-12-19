@@ -63,25 +63,25 @@ export default function ProfileMenu() {
               </Suspense>
             </span>
             <a class="w-full h-8 px-3 flex flex-row items-center border-t border-slate-200 hover:text-sky-800 dark:border-slate-700 dark:hover:text-sky-300">
-              <span style={icon("/basic/user")} class="icon size-5 w-5"></span>
+              <span style={icon("/basic/user")} class="icon size-5"></span>
               <span class="ml-2">Profile</span>
             </a>
             <a class="w-full h-8 px-3 flex flex-row items-center border-t border-slate-200 hover:text-sky-800 dark:border-slate-700 dark:hover:text-sky-300">
-              <span style={icon("/basic/message")} class="icon size-4 w-5"></span>
+              <span style={icon("/basic/message")} class="icon size-5"></span>
               <span class="ml-2">Message</span>
               <div class="grow h-full flex flex-row items-center justify-end">
                 {/* <span class="h-4 px-1 bg-red-700 rounded-md text-[0.6875rem] text-gray-100">20</span> */}
               </div>
             </a>
             <a class="w-full h-8 px-3 flex flex-row items-center border-t border-slate-200 hover:text-sky-800 dark:border-slate-700 dark:hover:text-sky-300">
-              <span style={icon("/basic/task")} class="icon size-5 w-5"></span>
+              <span style={icon("/basic/task")} class="icon size-5"></span>
               <span class="ml-2">Task</span>
               <div class="grow h-full flex flex-row items-center justify-end">
                 {/* <span class="h-4 px-1 bg-red-700 rounded-md text-[0.6875rem] text-gray-100">5</span> */}
               </div>
             </a>
             <a href="/auth/logout" class="w-full h-8 px-3 flex flex-row items-center border-t border-slate-200 hover:text-sky-800 dark:border-slate-700 dark:hover:text-sky-300">
-              <span style={icon("/basic/logout")} class="icon size-5 w-5"></span>
+              <span style={icon("/basic/logout")} class="icon size-5"></span>
               <span class="ml-2">Logout</span>
             </a>
           </div>

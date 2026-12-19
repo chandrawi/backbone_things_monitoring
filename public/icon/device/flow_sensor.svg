@@ -3,9 +3,9 @@
   <g stroke-width="32">
     <circle cx="256" cy="124" r="108"/>
     <path d="M256 232v68"/>
-    <rect x="16" y="300" width="112" height="196" rx="16"/>
-    <rect x="384" y="300" width="112" height="196" rx="16"/>
-    <path d="M128 324h256M128 472h256"/>
+    <rect x="16" y="276" width="112" height="220" rx="16"/>
+    <rect x="384" y="276" width="112" height="220" rx="16"/>
+    <path d="M128 300h256M128 472h256"/>
   </g>
   <path d="M256 124l44-44" stroke-width="24"/>
 </svg>

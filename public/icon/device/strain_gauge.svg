@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" fill="currentColor">
+  <title>strain_gauge</title>
+  <g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M108 29V285.1A21.1 21.1 0 0 0 150.3 285.1V41.6A21.1 21.1 0 0 1 192.6 41.6V285.1A21.1 21.1 0 0 0 234.9 285.1V41.6A21.1 21.1 0 0 1 277.1 41.6V285.1A21.1 21.1 0 0 0 319.4 285.1V41.6A21.1 21.1 0 0 1 361.7 41.6V285.1A21.1 21.1 0 0 0 404 285.1V29" stroke-width="12"/>
+    <path d="M66 364V34A21 21 0 0 1 108 34" stroke-width="24"/>
+    <path d="M446 364V34A21 21 0 0 0 404 34" stroke-width="24"/>
+  </g>
+  <rect x="54" y="350" width="120" height="162" rx="16"/>
+  <rect x="338" y="350" width="120" height="162" rx="16"/>
+</svg>

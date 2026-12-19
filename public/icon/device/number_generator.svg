@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" fill="none" stroke="currentColor">
+  <title>number_generator</title>
+  <path d="M361.8 470.3A239 239 0 1 1 438.7 408.7" stroke-width="28"/>
+  <path d="M404.5 363.5 481.3 437.8 378.9 463.4Z" fill="currentColor" stroke="none"/>
+  <g stroke-width="31" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M101 208L138 180V314"/>
+    <path d="M200 205C200 185 215 177 240 177C265 177 281 190 281 212C281 235 262 252 200 314H283"/>
+    <path d="M333 203C340 186 354 177 372 177C397 177 410 190 410 210C410 233 394 246 368 246C396 246 414 259 414 283C414 305 396 314 372 314C350 314 336 305 330 287"/>
+  </g>
+</svg>
